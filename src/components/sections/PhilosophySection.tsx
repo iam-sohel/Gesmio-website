@@ -6,17 +6,15 @@ import styles from "./PhilosophySection.module.css";
 
 export function PhilosophySection() {
   return (
-    <Section id="philosophy" ariaLabelledBy="philosophy-eyebrow">
+    <Section id="philosophy" ariaLabelledBy="philosophy-heading">
       <Container>
-        <Eyebrow>
-          <span id="philosophy-eyebrow">OUR PHILOSOPHY</span>
-        </Eyebrow>
+        <Eyebrow>OUR PHILOSOPHY</Eyebrow>
 
         <Reveal>
-          <p className={styles.manifesto}>
+          <h2 id="philosophy-heading" className={styles.manifesto}>
             We don&apos;t just <span>write code.</span> We build products people
             actually use.
-          </p>
+          </h2>
         </Reveal>
       </Container>
     </Section>

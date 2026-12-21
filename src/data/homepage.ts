@@ -86,7 +86,7 @@ export const TECHNOLOGIES: readonly TechnologyItem[] = [
   {
     category: "FRONTEND",
     name: "Next.js",
-    stack: "React · JavaScript · HTML · CSS",
+    stack: "React · TypeScript · CSS Modules",
   },
   {
     category: "BACKEND",
@@ -96,7 +96,7 @@ export const TECHNOLOGIES: readonly TechnologyItem[] = [
   {
     category: "RUNTIME",
     name: "Node.js",
-    stack: "Services · APIs · Automation",
+    stack: "Build Runtime · Tooling · Services",
   },
   {
     category: "DATABASE",

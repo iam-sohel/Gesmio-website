@@ -1,30 +1,55 @@
 .labsPanel {
-  background: radial-gradient(
-      circle at 82% 18%,
-      rgba(128, 101, 255, 0.14),
-      transparent 38%
-    ),
-    radial-gradient(
-      circle at 18% 95%,
-      rgba(39, 216, 193, 0.05),
-      transparent 34%
-    ),
-    linear-gradient(135deg, #141720, #0d1217);
+  align-items: center;
+  gap: clamp(36px, 6vw, 84px);
+  padding: clamp(32px, 6vw, 76px);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(128, 101, 255, 0.18), transparent 38%),
+    radial-gradient(circle at 18% 95%, rgba(39, 216, 193, 0.075), transparent 34%),
+    linear-gradient(135deg, #141821, #0d1217);
 }
 
 .description {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.72;
+  max-width: 560px;
+  color: var(--text-soft);
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.8;
 }
 
 .labsTags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 24px;
+  gap: 10px;
+  margin-top: var(--space-8);
 }
 
 .labsTag {
-  color: #d2d5dc;
+  padding: 9px 13px;
+  color: var(--text-soft);
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 800px) {
+  .labsPanel {
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 520px) {
+  .labsPanel {
+    padding: var(--space-6);
+  }
+
+  .labsTags {
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .labsPanel,
+  .labsPanel::after,
+  .labsTag {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

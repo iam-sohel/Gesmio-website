@@ -10,6 +10,7 @@ export function Navbar() {
   const headerRef = useRef<HTMLElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const mobileDrawerRef = useRef<HTMLElement | null>(null);
+  const primaryNavigationRef = useRef<HTMLElement | null>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null);
   const lastScrollYRef = useRef(0);
 
@@ -139,7 +140,7 @@ export function Navbar() {
     const handleResize = (event: MediaQueryListEvent) => {
       if (event.matches) {
         setMobileMenuOpen(false);
-        document.querySelector<HTMLElement>(".navigation a")?.focus();
+        primaryNavigationRef.current?.querySelector<HTMLElement>("a")?.focus();
       }
     };
 
@@ -178,6 +179,9 @@ export function Navbar() {
     });
 
     setMobileMenuOpen(false);
+    if (mobileMenuOpen) {
+      menuButtonRef.current?.focus();
+    }
 
     if (typeof window.history.replaceState === "function") {
       window.history.replaceState(null, "", href);
@@ -204,7 +208,7 @@ export function Navbar() {
           GESMIO
         </a>
 
-        <nav className={styles.navigation} aria-label="Primary navigation">
+        <nav ref={primaryNavigationRef} className={styles.navigation} aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.sectionId;
             return (

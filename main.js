@@ -1,119 +1,153 @@
 /* ============================================================
    GESMIO — COMPANY WEBSITE JAVASCRIPT
-   Version: 1.0
+   Version: 2.0
    Purpose:
    - Navigation
-   - Mobile menu
+   - Mobile navigation
    - Smooth scrolling
+   - Active navigation state
+   - Navbar scroll behavior
    - Scroll reveal animations
-   - Navbar behavior
-   - Active navigation
-   - Statistics animation
+   - Statistics counters
    - Button interactions
+   - Hero parallax
+   - Hero mouse interaction
    - Accessibility helpers
+   - Reduced motion support
+   - Performance optimizations
 ============================================================ */
 
 "use strict";
 
 
 /* ============================================================
-   1. DOM READY
+   GLOBAL STATE
+============================================================ */
+
+const Gesmio = {
+    reducedMotion: false,
+    navbar: null,
+    hero: null,
+    heroGrid: null,
+    heroGlow: null,
+    ticking: false,
+    lastScrollY: 0
+};
+
+
+/* ============================================================
+   DOM READY
 ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    initializeAccessibility();
     initializeNavigation();
     initializeScrollEffects();
     initializeRevealAnimations();
     initializeCounters();
     initializeButtonEffects();
     initializeContactHandling();
+    initializeHeroEffects();
+    initializeMobileNavigation();
 
-    console.log("Gesmio website initialized.");
+    console.log("Gesmio website initialized — v2.0");
+
 });
 
 
 /* ============================================================
-   2. NAVIGATION
+   ACCESSIBILITY
+============================================================ */
+
+function initializeAccessibility() {
+
+    const motionQuery = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    Gesmio.reducedMotion = motionQuery.matches;
+
+    if (Gesmio.reducedMotion) {
+
+        document.documentElement.style.scrollBehavior = "auto";
+
+        document.documentElement.classList.add(
+            "reduced-motion"
+        );
+
+    }
+
+    const handleMotionChange = (event) => {
+
+        Gesmio.reducedMotion = event.matches;
+
+        document.documentElement.classList.toggle(
+            "reduced-motion",
+            event.matches
+        );
+
+    };
+
+    if (typeof motionQuery.addEventListener === "function") {
+
+        motionQuery.addEventListener(
+            "change",
+            handleMotionChange
+        );
+
+    } else if (typeof motionQuery.addListener === "function") {
+
+        motionQuery.addListener(handleMotionChange);
+
+    }
+
+}
+
+
+/* ============================================================
+   NAVIGATION
 ============================================================ */
 
 function initializeNavigation() {
 
     const navbar = document.querySelector(".navbar");
 
-    if (!navbar) return;
+    if (!navbar) {
+        return;
+    }
 
+    Gesmio.navbar = navbar;
 
     /*
-        Add/remove navbar shadow while scrolling.
+        Smooth scrolling for internal navigation links.
     */
 
-    let lastScroll = 0;
-
-    window.addEventListener(
-        "scroll",
-        () => {
-
-            const currentScroll = window.scrollY;
-
-            if (currentScroll > 30) {
-
-                navbar.classList.add("navbar-scrolled");
-
-            } else {
-
-                navbar.classList.remove("navbar-scrolled");
-
-            }
-
-
-            /*
-                Hide navbar when scrolling down.
-                Show navbar when scrolling up.
-            */
-
-            if (
-                currentScroll > lastScroll &&
-                currentScroll > 150
-            ) {
-
-                navbar.classList.add("navbar-hidden");
-
-            } else {
-
-                navbar.classList.remove("navbar-hidden");
-
-            }
-
-            lastScroll = currentScroll;
-
-        },
-        { passive: true }
+    const navigationLinks = document.querySelectorAll(
+        'a[href^="#"]'
     );
 
+    navigationLinks.forEach((link) => {
 
-    /*
-        Smooth scrolling for internal links.
-    */
+        link.addEventListener("click", (event) => {
 
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
+            const targetId = link.getAttribute("href");
 
-        link.addEventListener("click", event => {
-
-            const targetId =
-                link.getAttribute("href");
-
-            if (
-                !targetId ||
-                targetId === "#"
-            ) {
+            if (!targetId || targetId === "#") {
                 return;
             }
 
-            const target =
-                document.querySelector(targetId);
+            let target;
 
-            if (!target) return;
+            try {
+                target = document.querySelector(targetId);
+            } catch {
+                return;
+            }
+
+            if (!target) {
+                return;
+            }
 
             event.preventDefault();
 
@@ -127,82 +161,168 @@ function initializeNavigation() {
                 20;
 
             window.scrollTo({
-                top: targetPosition,
-                behavior: "smooth"
+                top: Math.max(0, targetPosition),
+                behavior: Gesmio.reducedMotion
+                    ? "auto"
+                    : "smooth"
             });
+
+            /*
+                Close mobile menu after navigation.
+            */
+
+            closeMobileMenu();
+
+            /*
+                Update URL without forcing page reload.
+            */
+
+            if (
+                history.replaceState &&
+                targetId !== "#"
+            ) {
+
+                history.replaceState(
+                    null,
+                    "",
+                    targetId
+                );
+
+            }
 
         });
 
     });
 
+
+    /*
+        Initial navbar state.
+    */
+
+    updateNavbarState(window.scrollY);
+
 }
 
 
 /* ============================================================
-   3. SCROLL EFFECTS
+   NAVBAR SCROLL BEHAVIOR
+============================================================ */
+
+function updateNavbarState(currentScroll) {
+
+    const navbar = Gesmio.navbar;
+
+    if (!navbar) {
+        return;
+    }
+
+    /*
+        Add shadow/background state after scrolling.
+    */
+
+    navbar.classList.toggle(
+        "navbar-scrolled",
+        currentScroll > 30
+    );
+
+
+    /*
+        Hide navbar while scrolling down.
+        Show navbar while scrolling up.
+
+        Do not hide navbar at the very top.
+    */
+
+    if (
+        currentScroll > Gesmio.lastScrollY &&
+        currentScroll > 150
+    ) {
+
+        navbar.classList.add(
+            "navbar-hidden"
+        );
+
+    } else {
+
+        navbar.classList.remove(
+            "navbar-hidden"
+        );
+
+    }
+
+    Gesmio.lastScrollY = currentScroll;
+
+}
+
+
+/* ============================================================
+   SCROLL EFFECTS
 ============================================================ */
 
 function initializeScrollEffects() {
 
-    const sections =
-        document.querySelectorAll("section[id]");
+    const sections = document.querySelectorAll(
+        "section[id]"
+    );
 
-    const navigationLinks =
-        document.querySelectorAll(
-            '.navigation a[href^="#"]'
-        );
+    const navigationLinks = document.querySelectorAll(
+        '.navigation a[href^="#"]'
+    );
 
+    if (!sections.length) {
+        return;
+    }
 
-    if (!sections.length) return;
+    if (
+        !("IntersectionObserver" in window)
+    ) {
 
+        return;
 
-    const observer =
-        new IntersectionObserver(
-            entries => {
+    }
 
-                entries.forEach(entry => {
+    const observer = new IntersectionObserver(
+        (entries) => {
 
-                    if (!entry.isIntersecting) {
-                        return;
-                    }
+            entries.forEach((entry) => {
 
-                    const sectionId =
-                        entry.target.getAttribute("id");
+                if (!entry.isIntersecting) {
+                    return;
+                }
 
+                const sectionId =
+                    entry.target.getAttribute("id");
 
-                    navigationLinks.forEach(link => {
+                navigationLinks.forEach((link) => {
 
-                        link.classList.remove(
+                    link.classList.remove("active");
+
+                    if (
+                        link.getAttribute("href") ===
+                        `#${sectionId}`
+                    ) {
+
+                        link.classList.add(
                             "active"
                         );
 
-
-                        if (
-                            link.getAttribute("href") ===
-                            `#${sectionId}`
-                        ) {
-
-                            link.classList.add(
-                                "active"
-                            );
-
-                        }
-
-                    });
+                    }
 
                 });
 
-            },
-            {
-                rootMargin:
-                    "-35% 0px -55% 0px",
+            });
 
-                threshold: 0
-            }
-        );
+        },
+        {
+            rootMargin:
+                "-35% 0px -55% 0px",
+
+            threshold: 0
+        }
+    );
 
 
-    sections.forEach(section => {
+    sections.forEach((section) => {
 
         observer.observe(section);
 
@@ -212,27 +332,55 @@ function initializeScrollEffects() {
 
 
 /* ============================================================
-   4. REVEAL ANIMATIONS
+   REVEAL ANIMATIONS
 ============================================================ */
 
 function initializeRevealAnimations() {
 
-    const elements =
-        document.querySelectorAll(
-            ".section-header, " +
-            ".service-card, " +
-            ".product-showcase, " +
-            ".technology-card, " +
-            ".manifesto, " +
-            ".stat, " +
+    const elements = document.querySelectorAll(
+        [
+            ".section-header",
+            ".service-card",
+            ".about-card",
+            ".product-showcase",
+            ".product-card",
+            ".technology-card",
+            ".upcoming-card",
+            ".manifesto",
+            ".stat",
+            ".labs-container",
+            ".contact-container",
             ".cta"
-        );
+        ].join(", ")
+    );
 
 
-    if (!elements.length) return;
+    if (!elements.length) {
+        return;
+    }
 
 
-    elements.forEach(element => {
+    /*
+        If reduced motion is enabled,
+        reveal everything immediately.
+    */
+
+    if (Gesmio.reducedMotion) {
+
+        elements.forEach((element) => {
+
+            element.classList.add(
+                "gs-reveal-visible"
+            );
+
+        });
+
+        return;
+
+    }
+
+
+    elements.forEach((element) => {
 
         element.classList.add(
             "gs-reveal"
@@ -241,38 +389,49 @@ function initializeRevealAnimations() {
     });
 
 
-    const observer =
-        new IntersectionObserver(
-            entries => {
+    if (!("IntersectionObserver" in window)) {
 
-                entries.forEach(entry => {
+        elements.forEach((element) => {
 
-                    if (
-                        !entry.isIntersecting
-                    ) {
-                        return;
-                    }
+            element.classList.add(
+                "gs-reveal-visible"
+            );
 
+        });
 
-                    entry.target.classList.add(
-                        "gs-reveal-visible"
-                    );
+        return;
+
+    }
 
 
-                    observer.unobserve(
-                        entry.target
-                    );
+    const observer = new IntersectionObserver(
+        (entries) => {
 
-                });
+            entries.forEach((entry) => {
 
-            },
-            {
-                threshold: 0.12
-            }
-        );
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                entry.target.classList.add(
+                    "gs-reveal-visible"
+                );
+
+                observer.unobserve(
+                    entry.target
+                );
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        }
+    );
 
 
-    elements.forEach(element => {
+    elements.forEach((element) => {
 
         observer.observe(element);
 
@@ -282,52 +441,61 @@ function initializeRevealAnimations() {
 
 
 /* ============================================================
-   5. STATISTICS COUNTER
+   STATISTICS COUNTERS
 ============================================================ */
 
 function initializeCounters() {
 
-    const counters =
-        document.querySelectorAll(
-            ".stat-number"
-        );
+    const counters = document.querySelectorAll(
+        ".stat-number"
+    );
+
+    if (!counters.length) {
+        return;
+    }
 
 
-    if (!counters.length) return;
+    if (Gesmio.reducedMotion) {
+
+        return;
+
+    }
 
 
-    const observer =
-        new IntersectionObserver(
-            entries => {
+    if (!("IntersectionObserver" in window)) {
 
-                entries.forEach(entry => {
+        return;
 
-                    if (
-                        !entry.isIntersecting
-                    ) {
-                        return;
-                    }
+    }
 
 
-                    animateCounter(
-                        entry.target
-                    );
+    const observer = new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach((entry) => {
+
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                animateCounter(
+                    entry.target
+                );
+
+                observer.unobserve(
+                    entry.target
+                );
+
+            });
+
+        },
+        {
+            threshold: 0.5
+        }
+    );
 
 
-                    observer.unobserve(
-                        entry.target
-                    );
-
-                });
-
-            },
-            {
-                threshold: 0.5
-            }
-        );
-
-
-    counters.forEach(counter => {
+    counters.forEach((counter) => {
 
         observer.observe(counter);
 
@@ -336,19 +504,36 @@ function initializeCounters() {
 }
 
 
+/* ============================================================
+   COUNTER ANIMATION
+============================================================ */
+
 function animateCounter(element) {
+
+    if (
+        !element ||
+        element.dataset.counterAnimated === "true"
+    ) {
+
+        return;
+
+    }
+
 
     const originalText =
         element.textContent.trim();
 
 
     /*
-        Do not animate special values.
-        Example: ∞
+        Special values such as:
+        ∞
+        N/A
+        etc.
     */
 
     if (
         originalText === "∞" ||
+        originalText === "" ||
         isNaN(Number(originalText))
     ) {
 
@@ -357,23 +542,25 @@ function animateCounter(element) {
     }
 
 
-    const target =
-        Number(originalText);
+    const target = Number(originalText);
+
+    if (!Number.isFinite(target)) {
+        return;
+    }
 
 
-    let current = 0;
+    element.dataset.counterAnimated = "true";
+
 
     const duration = 1000;
 
-    const startTime =
-        performance.now();
+    const startTime = performance.now();
 
 
     function updateCounter(currentTime) {
 
         const elapsed =
             currentTime - startTime;
-
 
         const progress =
             Math.min(
@@ -383,7 +570,7 @@ function animateCounter(element) {
 
 
         /*
-            Ease-out animation.
+            Ease-out cubic.
         */
 
         const eased =
@@ -394,7 +581,7 @@ function animateCounter(element) {
             );
 
 
-        current =
+        const current =
             Math.floor(
                 target * eased
             );
@@ -431,29 +618,37 @@ function animateCounter(element) {
 
 
 /* ============================================================
-   6. BUTTON INTERACTIONS
+   BUTTON INTERACTIONS
 ============================================================ */
 
 function initializeButtonEffects() {
 
-    const buttons =
-        document.querySelectorAll(
-            ".button, .nav-button"
-        );
+    const buttons = document.querySelectorAll(
+        ".button, .nav-button"
+    );
+
+    if (!buttons.length) {
+        return;
+    }
 
 
-    buttons.forEach(button => {
+    buttons.forEach((button) => {
 
         button.addEventListener(
             "click",
             () => {
+
+                if (Gesmio.reducedMotion) {
+                    return;
+                }
+
 
                 button.classList.add(
                     "button-clicked"
                 );
 
 
-                setTimeout(() => {
+                window.setTimeout(() => {
 
                     button.classList.remove(
                         "button-clicked"
@@ -470,7 +665,7 @@ function initializeButtonEffects() {
 
 
 /* ============================================================
-   7. CONTACT FORM / CONTACT LINKS
+   CONTACT HANDLING
 ============================================================ */
 
 function initializeContactHandling() {
@@ -481,7 +676,7 @@ function initializeContactHandling() {
         );
 
 
-    contactLinks.forEach(link => {
+    contactLinks.forEach((link) => {
 
         link.addEventListener(
             "click",
@@ -500,109 +695,373 @@ function initializeContactHandling() {
 
 
 /* ============================================================
-   8. PARALLAX HERO EFFECT
+   HERO EFFECTS
 ============================================================ */
 
-const hero =
-    document.querySelector(".hero");
+function initializeHeroEffects() {
 
-const heroGrid =
-    document.querySelector(".hero-grid");
+    const hero =
+        document.querySelector(".hero");
 
-const heroGlow =
-    document.querySelector(".hero-glow");
+    if (!hero) {
+        return;
+    }
 
 
-if (
-    hero &&
-    heroGrid &&
-    heroGlow
-) {
+    const heroGrid =
+        hero.querySelector(".hero-grid");
+
+    const heroGlow =
+        hero.querySelector(".hero-glow");
+
+
+    Gesmio.hero = hero;
+    Gesmio.heroGrid = heroGrid;
+    Gesmio.heroGlow = heroGlow;
+
+
+    /*
+        Do not enable movement effects
+        when reduced motion is requested.
+    */
+
+    if (Gesmio.reducedMotion) {
+        return;
+    }
+
+
+    /*
+        Mouse movement effect.
+    */
+
+    if (heroGlow) {
+
+        let mouseFrame = null;
+
+        hero.addEventListener(
+            "mousemove",
+            (event) => {
+
+                if (mouseFrame) {
+                    return;
+                }
+
+
+                mouseFrame =
+                    requestAnimationFrame(() => {
+
+                        const rect =
+                            hero.getBoundingClientRect();
+
+
+                        const x =
+                            event.clientX -
+                            rect.left;
+
+
+                        const y =
+                            event.clientY -
+                            rect.top;
+
+
+                        const xPercent =
+                            (x / rect.width) -
+                            0.5;
+
+
+                        const yPercent =
+                            (y / rect.height) -
+                            0.5;
+
+
+                        heroGlow.style.setProperty(
+                            "--mouse-x",
+                            `${xPercent * 25}px`
+                        );
+
+                        heroGlow.style.setProperty(
+                            "--mouse-y",
+                            `${yPercent * 25}px`
+                        );
+
+
+                        heroGlow.style.transform =
+                            `translate(${xPercent * 25}px, ${yPercent * 25}px)`;
+
+
+                        mouseFrame = null;
+
+                    });
+
+            }
+        );
+
+
+        hero.addEventListener(
+            "mouseleave",
+            () => {
+
+                heroGlow.style.transform =
+                    "";
+
+            }
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   HERO PARALLAX
+============================================================ */
+
+function updateHeroParallax(scrollY) {
+
+    if (
+        Gesmio.reducedMotion ||
+        !Gesmio.hero
+    ) {
+
+        return;
+
+    }
+
+
+    if (
+        scrollY > 800
+    ) {
+
+        if (Gesmio.heroGrid) {
+            Gesmio.heroGrid.style.transform = "";
+        }
+
+        return;
+
+    }
+
+
+    if (Gesmio.heroGrid) {
+
+        Gesmio.heroGrid.style.transform =
+            `translate3d(0, ${scrollY * 0.08}px, 0)`;
+
+    }
+
+}
+
+
+/* ============================================================
+   GLOBAL SCROLL HANDLER
+============================================================ */
+
+function initializeGlobalScrollHandler() {
+
+    let ticking = false;
+
+
+    const handleScroll = () => {
+
+        const currentScroll =
+            window.scrollY;
+
+
+        if (ticking) {
+            return;
+        }
+
+
+        ticking = true;
+
+
+        requestAnimationFrame(() => {
+
+            updateNavbarState(
+                currentScroll
+            );
+
+            updateHeroParallax(
+                currentScroll
+            );
+
+
+            ticking = false;
+
+        });
+
+    };
+
 
     window.addEventListener(
         "scroll",
-        () => {
-
-            const scroll =
-                window.scrollY;
-
-
-            if (scroll > 800) {
-                return;
-            }
-
-
-            /*
-                Very subtle movement.
-                Keeps the website professional.
-            */
-
-            heroGrid.style.transform =
-                `translateY(${scroll * 0.08}px)`;
-
-
-            heroGlow.style.transform =
-                `translateY(${scroll * 0.04}px)`;
-
-        },
-        { passive: true }
+        handleScroll,
+        {
+            passive: true
+        }
     );
 
 }
 
 
 /* ============================================================
-   9. MOUSE MOVEMENT EFFECT
+   MOBILE NAVIGATION
 ============================================================ */
 
-const heroSection =
-    document.querySelector(".hero");
+function initializeMobileNavigation() {
+
+    const navbar =
+        document.querySelector(".navbar");
+
+    if (!navbar) {
+        return;
+    }
 
 
-if (heroSection) {
+    const navigation =
+        navbar.querySelector(".navigation");
 
-    heroSection.addEventListener(
-        "mousemove",
-        event => {
-
-            const rect =
-                heroSection.getBoundingClientRect();
+    if (!navigation) {
+        return;
+    }
 
 
-            const x =
-                event.clientX -
-                rect.left;
+    /*
+        If the project already contains
+        a mobile menu button, use it.
+    */
+
+    let menuButton =
+        navbar.querySelector(
+            ".mobile-menu-button"
+        );
 
 
-            const y =
-                event.clientY -
-                rect.top;
+    /*
+        Otherwise create one.
+    */
+
+    if (!menuButton) {
+
+        menuButton =
+            document.createElement("button");
+
+        menuButton.type = "button";
+
+        menuButton.className =
+            "mobile-menu-button";
+
+        menuButton.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuButton.innerHTML = `
+            <span></span>
+            <span></span>
+            <span></span>
+        `;
 
 
-            const xPercent =
-                (x / rect.width) - 0.5;
+        /*
+            Insert before the navigation.
+        */
+
+        navigation.parentNode.insertBefore(
+            menuButton,
+            navigation
+        );
+
+    }
 
 
-            const yPercent =
-                (y / rect.height) - 0.5;
+    menuButton.addEventListener(
+        "click",
+        () => {
 
-
-            const glow =
-                document.querySelector(
-                    ".hero-glow"
+            const isOpen =
+                navbar.classList.toggle(
+                    "mobile-menu-open"
                 );
 
 
-            if (!glow) return;
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
 
 
-            glow.style.transform =
-                `
-                translate(
-                    ${xPercent * 25}px,
-                    ${yPercent * 25}px
-                )
-                `;
+            menuButton.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close navigation menu"
+                    : "Open navigation menu"
+            );
+
+        }
+    );
+
+
+    /*
+        Close menu when a navigation
+        link is selected.
+    */
+
+    navigation
+        .querySelectorAll("a")
+        .forEach((link) => {
+
+            link.addEventListener(
+                "click",
+                () => {
+
+                    closeMobileMenu();
+
+                }
+            );
+
+        });
+
+
+    /*
+        Close menu when clicking outside.
+    */
+
+    document.addEventListener(
+        "click",
+        (event) => {
+
+            if (
+                !navbar.contains(event.target)
+            ) {
+
+                closeMobileMenu();
+
+            }
+
+        }
+    );
+
+
+    /*
+        Close menu with Escape.
+    */
+
+    document.addEventListener(
+        "keydown",
+        (event) => {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                closeMobileMenu();
+
+            }
 
         }
     );
@@ -611,21 +1070,100 @@ if (heroSection) {
 
 
 /* ============================================================
-   10. REDUCED MOTION SUPPORT
+   CLOSE MOBILE MENU
 ============================================================ */
 
-const prefersReducedMotion =
-    window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
+function closeMobileMenu() {
+
+    const navbar =
+        document.querySelector(".navbar");
+
+    if (!navbar) {
+        return;
+    }
+
+
+    navbar.classList.remove(
+        "mobile-menu-open"
     );
 
 
-if (prefersReducedMotion.matches) {
+    const menuButton =
+        navbar.querySelector(
+            ".mobile-menu-button"
+        );
 
-    document.documentElement.style
-        .scrollBehavior = "auto";
+
+    if (menuButton) {
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuButton.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+
+    }
 
 }
+
+
+/* ============================================================
+   KEYBOARD ACCESSIBILITY
+============================================================ */
+
+function initializeKeyboardAccessibility() {
+
+    document.addEventListener(
+        "keydown",
+        (event) => {
+
+            if (
+                event.key !== "Tab"
+            ) {
+
+                return;
+
+            }
+
+
+            document.body.classList.add(
+                "keyboard-navigation"
+            );
+
+        }
+    );
+
+
+    document.addEventListener(
+        "mousedown",
+        () => {
+
+            document.body.classList.remove(
+                "keyboard-navigation"
+            );
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   INITIALIZE ACCESSIBILITY HELPERS
+============================================================ */
+
+initializeKeyboardAccessibility();
+
+
+/* ============================================================
+   START GLOBAL SCROLL HANDLER
+============================================================ */
+
+initializeGlobalScrollHandler();
 
 
 /* ============================================================

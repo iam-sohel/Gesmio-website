@@ -1,0 +1,44 @@
+/* =========================================================
+   GESMIO — DESIGN TOKENS
+   Preserved from style.css
+   ========================================================= */
+
+:root {
+  --bg: #06070a;
+  --bg-soft: #0a0c10;
+
+  --surface: #0f1218;
+  --surface-2: #141821;
+  --surface-3: #191e28;
+
+  --text: #f6f7fa;
+  --text-soft: #d9dde6;
+  --muted: #9aa2b1;
+  --muted-2: #707888;
+
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.15);
+
+  --purple: #8065ff;
+  --purple-bright: #9a86ff;
+  --mint: #27d8c1;
+
+  --white: #ffffff;
+  --black: #08090c;
+
+  --container: 1200px;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+
+  --shadow-1: 0 12px 35px rgba(0, 0, 0, 0.24);
+  --shadow-2: 0 24px 70px rgba(0, 0, 0, 0.34);
+  --shadow-3: 0 40px 110px rgba(0, 0, 0, 0.5);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial,
+    sans-serif;
+}

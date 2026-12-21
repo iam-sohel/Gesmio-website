@@ -1,0 +1,21 @@
+.section {
+  position: relative;
+  padding: 110px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.065);
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 1000px) {
+  .section {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+}
+
+@media (max-width: 800px) {
+  .section {
+    padding-top: 78px;
+    padding-bottom: 78px;
+    scroll-margin-top: 84px;
+  }
+}

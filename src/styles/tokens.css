@@ -1,15 +1,17 @@
 /* =========================================================
    GESMIO — DESIGN TOKENS
-   Preserved from style.css
+   Preserved from style.css; expanded for the modern UI foundation.
    ========================================================= */
 
 :root {
+  /* Core brand palette */
   --bg: #06070a;
   --bg-soft: #0a0c10;
 
   --surface: #0f1218;
   --surface-2: #141821;
   --surface-3: #191e28;
+  --surface-raised: #1d2330;
 
   --text: #f6f7fa;
   --text-soft: #d9dde6;
@@ -18,6 +20,7 @@
 
   --border: rgba(255, 255, 255, 0.085);
   --border-strong: rgba(255, 255, 255, 0.15);
+  --border-subtle: rgba(255, 255, 255, 0.055);
 
   --purple: #8065ff;
   --purple-bright: #9a86ff;
@@ -26,18 +29,57 @@
   --white: #ffffff;
   --black: #08090c;
 
+  /* Layout */
   --container: 1200px;
+  --container-reading: 720px;
+  --gutter-wide: 40px;
+  --gutter-medium: 24px;
+  --gutter-small: 16px;
 
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Typography scale */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: clamp(1.5rem, 2.5vw, 2rem);
+  --font-size-3xl: clamp(1.875rem, 3.5vw, 2.75rem);
+  --font-size-display: clamp(2.75rem, 6.5vw, 5.5rem);
+
+  --line-height-tight: 1.08;
+  --line-height-heading: 1.2;
+  --line-height-body: 1.7;
+
+  /* Shape and elevation */
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 30px;
+  --radius-pill: 999px;
 
   --shadow-1: 0 12px 35px rgba(0, 0, 0, 0.24);
   --shadow-2: 0 24px 70px rgba(0, 0, 0, 0.34);
   --shadow-3: 0 40px 110px rgba(0, 0, 0, 0.5);
 
+  /* Interaction */
+  --focus-ring: 2px solid var(--mint);
+  --focus-ring-offset: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 300ms;
 
   --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial,
     sans-serif;

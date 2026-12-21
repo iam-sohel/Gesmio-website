@@ -1,31 +1,36 @@
 .serviceGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 55px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: clamp(36px, 5vw, 64px);
 }
 
 .serviceCard {
-  min-height: 280px;
-  padding: 30px;
-  border-radius: 22px;
+  min-height: 310px;
+  padding: clamp(24px, 2.8vw, 36px);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
 }
 
 .serviceCard::before {
   content: "";
   position: absolute;
-  width: 240px;
-  height: 240px;
-  top: -150px;
-  right: -120px;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  top: -155px;
+  right: -130px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(128, 101, 255, 0.15),
-    transparent 68%
+    rgba(128, 101, 255, 0.19),
+    rgba(39, 216, 193, 0.035) 42%,
+    transparent 70%
   );
-  opacity: 0;
-  transition: opacity 0.45s ease;
+  opacity: 0.55;
+  transition: opacity var(--duration-normal) ease;
   pointer-events: none;
 }
 
@@ -34,39 +39,60 @@
 }
 
 .cardNumber {
+  width: fit-content;
+  padding: 8px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.025);
   color: var(--mint);
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
 }
 
 .serviceCard h3 {
-  margin-top: 55px;
-  font-size: 26px;
-  font-weight: 600;
+  margin-top: auto;
+  padding-top: 58px;
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 620;
+  line-height: var(--line-height-tight);
   letter-spacing: -0.04em;
 }
 
 .serviceCard p {
-  margin-top: 12px;
+  max-width: 34ch;
+  margin-top: var(--space-3);
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--font-size-sm);
+  line-height: 1.75;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .serviceGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .serviceCard:last-child {
+    grid-column: 1 / -1;
+    min-height: 250px;
   }
 }
 
-@media (max-width: 520px) {
-  .serviceCard {
-    min-height: 230px;
-    padding: 24px;
+@media (max-width: 600px) {
+  .serviceGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .serviceCard,
+  .serviceCard:last-child {
+    min-height: 245px;
+    padding: 25px;
+    grid-column: auto;
   }
 
   .serviceCard h3 {
-    margin-top: 55px;
-    font-size: 23px;
+    padding-top: 48px;
+    font-size: 24px;
   }
 }

@@ -1,0 +1,30 @@
+.labsPanel {
+  background: radial-gradient(
+      circle at 82% 18%,
+      rgba(128, 101, 255, 0.14),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 18% 95%,
+      rgba(39, 216, 193, 0.05),
+      transparent 34%
+    ),
+    linear-gradient(135deg, #141720, #0d1217);
+}
+
+.description {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+.labsTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.labsTag {
+  color: #d2d5dc;
+}

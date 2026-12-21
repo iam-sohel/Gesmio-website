@@ -1,0 +1,23 @@
+.contactPanel {
+  background: radial-gradient(
+      circle at 82% 18%,
+      rgba(128, 101, 255, 0.14),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 18% 95%,
+      rgba(39, 216, 193, 0.05),
+      transparent 34%
+    ),
+    linear-gradient(135deg, #171222, #0e1418);
+}
+
+.description {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+.actions {
+  margin-top: 28px;
+}

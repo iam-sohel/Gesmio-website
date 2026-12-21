@@ -1,0 +1,249 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 76px;
+  background: rgba(6, 7, 10, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(128, 101, 255, 0.34),
+    rgba(39, 216, 193, 0.18),
+    transparent
+  );
+}
+
+.scrolled {
+  background: rgba(6, 7, 10, 0.88);
+  box-shadow: var(--shadow-1);
+}
+
+.hidden {
+  transform: translateY(-105%);
+}
+
+.inner {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  color: var(--text);
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.25s ease;
+}
+
+.logo:hover {
+  transform: translateY(-1px);
+  opacity: 0.86;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.navigation a {
+  padding: 8px 13px;
+  border-radius: 999px;
+  color: #929aaa;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    transform 0.3s var(--ease);
+}
+
+.navigation a:hover,
+.navigation a.active {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.065);
+  transform: translateY(-1px);
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--black);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.055);
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.navButton:hover {
+  transform: translateY(-2px);
+  background: var(--white);
+  box-shadow: 0 14px 38px rgba(255, 255, 255, 0.12);
+}
+
+.mobileMenuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.mobileMenuButton:hover {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mobileMenuButton span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: var(--text);
+  transition:
+    transform 0.25s var(--ease),
+    opacity 0.2s ease;
+}
+
+.menuOpen .mobileMenuButton span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.menuOpen .mobileMenuButton span:nth-child(2) {
+  opacity: 0;
+}
+
+.menuOpen .mobileMenuButton span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+.mobileDrawer {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .navbar {
+    height: 68px;
+  }
+
+  .inner {
+    min-height: 68px;
+  }
+
+  .navigation,
+  .navButton {
+    display: none;
+  }
+
+  .mobileMenuButton {
+    display: inline-flex;
+  }
+
+  .mobileDrawer {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 20px 24px;
+    background: rgba(10, 12, 16, 0.96);
+    border-bottom: 1px solid var(--border-strong);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: var(--shadow-2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s var(--ease),
+      visibility 0.25s ease;
+  }
+
+  .menuOpen .mobileDrawer {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .mobileLink {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .mobileLink:hover,
+  .mobileLink.active {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .mobileCta {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--black);
+    font-size: 14px;
+    font-weight: 700;
+  }
+}

@@ -8,6 +8,10 @@ import styles from "./Navbar.module.css";
 
 export function Navbar() {
   const headerRef = useRef<HTMLElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const mobileDrawerRef = useRef<HTMLElement | null>(null);
+  const primaryNavigationRef = useRef<HTMLElement | null>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null);
   const lastScrollYRef = useRef(0);
 
   const [scrolled, setScrolled] = useState(false);
@@ -90,6 +94,8 @@ export function Navbar() {
       return;
     }
 
+    firstMobileLinkRef.current?.focus();
+
     const handleDocumentClick = (event: globalThis.MouseEvent) => {
       if (
         headerRef.current &&
@@ -103,6 +109,30 @@ export function Navbar() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab" || !mobileDrawerRef.current) {
+        return;
+      }
+
+      const focusableItems = mobileDrawerRef.current.querySelectorAll<HTMLElement>(
+        'a[href]:not([tabindex="-1"]), button:not([disabled])'
+      );
+      const firstItem = focusableItems.item(0);
+      const lastItem = focusableItems.item(focusableItems.length - 1);
+
+      if (!firstItem || !lastItem) {
+        return;
+      }
+
+      if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        lastItem.focus();
+      } else if (!event.shiftKey && document.activeElement === lastItem) {
+        event.preventDefault();
+        firstItem.focus();
       }
     };
 
@@ -110,6 +140,7 @@ export function Navbar() {
     const handleResize = (event: MediaQueryListEvent) => {
       if (event.matches) {
         setMobileMenuOpen(false);
+        primaryNavigationRef.current?.querySelector<HTMLElement>("a")?.focus();
       }
     };
 
@@ -148,6 +179,9 @@ export function Navbar() {
     });
 
     setMobileMenuOpen(false);
+    if (mobileMenuOpen) {
+      menuButtonRef.current?.focus();
+    }
 
     if (typeof window.history.replaceState === "function") {
       window.history.replaceState(null, "", href);
@@ -174,7 +208,7 @@ export function Navbar() {
           GESMIO
         </a>
 
-        <nav className={styles.navigation} aria-label="Primary navigation">
+        <nav ref={primaryNavigationRef} className={styles.navigation} aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.sectionId;
             return (
@@ -200,6 +234,7 @@ export function Navbar() {
         </a>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className={styles.mobileMenuButton}
           aria-label={
@@ -216,16 +251,18 @@ export function Navbar() {
       </Container>
 
       <nav
+        ref={mobileDrawerRef}
         id="mobile-navigation"
         aria-label="Mobile navigation"
         aria-hidden={!mobileMenuOpen}
         className={styles.mobileDrawer}
       >
-        {NAV_ITEMS.map((item) => {
+        {NAV_ITEMS.map((item, index) => {
           const isActive = activeSection === item.sectionId;
           return (
             <a
               key={item.href}
+              ref={index === 0 ? firstMobileLinkRef : undefined}
               href={item.href}
               tabIndex={mobileMenuOpen ? undefined : -1}
               className={`${styles.mobileLink} ${isActive ? styles.active : ""}`}

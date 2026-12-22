@@ -337,3 +337,78 @@ A module is not complete merely because its page renders. It is complete only wh
 - Do not expose credentials, JWT secrets, employee personal data, or production tokens.
 - Do not delete legacy website files as part of HRMS integration.
 - Do not merge or deploy without passing checks and explicit approval.
+
+
+## 11. Endpoint-level verification addendum (2026-12-22)
+
+This addendum records direct inspection of the current backend controller, security configuration, DTO and workflow service source. It supersedes any broader README-only assumptions where the implementation differs.
+
+### Verified self-service contracts
+
+| Capability | HTTP method and route | Request | Response / behavior | Access |
+|---|---|---|---|---|
+| Login | POST `/api/v1/auth/login` | `{ email, password }` | LoginResult with access token/profile | Public |
+| Current user | GET `/api/v1/auth/me` | None | AuthService.Profile | Authenticated |
+| Change password | POST `/api/v1/auth/change-password` | `{ currentPassword, newPassword }`; new password 8–100 chars | Empty success response | Authenticated |
+| My leave requests | GET `/api/v1/me/leave-requests` | Pageable; default 20, submittedAt DESC | PageResponse<LeaveRequest> | Authenticated; employee resolved from JWT |
+| Apply leave | POST `/api/v1/me/leave-requests` | ApplyLeaveRequest DTO | 201 + LeaveRequest | Authenticated; employee resolved from JWT |
+| Cancel leave | POST `/api/v1/me/leave-requests/{id}/cancel` | None | LeaveRequest | Authenticated; service enforces owner |
+| Leave balances | GET `/api/v1/me/leave-balances?year=` | Optional year; defaults current year | List<LeaveBalance> | Authenticated; employee resolved from JWT |
+| Attendance check-in | POST `/api/v1/me/attendance/check-in` | Optional `{ workMode }` | 201 + AttendanceRecord | Authenticated; employee resolved from JWT |
+| Attendance check-out | POST `/api/v1/me/attendance/check-out` | None | AttendanceRecord | Authenticated; employee resolved from JWT |
+| Attendance history | GET `/api/v1/me/attendance?from=&to=&page=&size=&sort=` | Optional ISO dates; default current month, page size 31 | PageResponse<AttendanceRecord> | Authenticated; employee resolved from JWT |
+| Adjustment request | POST `/api/v1/me/attendance/adjustments` | `{ attendanceRecordId, reason, newCheckInAt?, newCheckOutAt? }` | 201 + AttendanceAdjustment | Authenticated; service enforces record owner |
+| My tasks | GET `/api/v1/me/tasks` | None | List<Task> | Authenticated; assigned tasks only |
+| My projects | GET `/api/v1/me/projects` | None | List<Project> | Authenticated; active memberships only |
+| Update task status | POST `/api/v1/me/tasks/{id}/status` | `{ status }`; allowed TODO, IN_PROGRESS, BLOCKED, IN_REVIEW, DONE | Task | Authenticated; assignment checked |
+| My support tickets | GET `/api/v1/me/support-tickets` | Pageable; default 20, createdAt DESC | PageResponse<SupportTicket> | Authenticated; requester scoped |
+| Create support ticket | POST `/api/v1/me/support-tickets` | CreateTicketRequest DTO | 201 + SupportTicket | Authenticated; requester from current employee |
+| Ticket comments | GET/POST `/api/v1/me/support-tickets/{id}/comments` | POST CommentRequest | List or 201 + SupportTicketComment | Authenticated; ticket ownership checked; internal comments filtered from GET |
+| Notifications | GET `/api/v1/me/notifications` | Pageable; default 20, createdAt DESC | PageResponse<Notification> | Authenticated; recipient scoped |
+| Unread count | GET `/api/v1/me/notifications/unread-count` | None | `{ unread: number }` | Authenticated; recipient scoped |
+| Mark read | POST `/api/v1/me/notifications/{id}/read` | None | Notification | Authenticated; recipient ownership checked |
+| Mark all read | POST `/api/v1/me/notifications/read-all` | None | `{ updated: number }` | Authenticated; recipient scoped |
+
+### Verified manager endpoints
+
+| Capability | HTTP method and route | Request / response | URL-level access | Additional service check |
+|---|---|---|---|---|
+| Pending leave list | GET `/api/v1/manager/leave-requests/pending` | Pageable; default 20, submittedAt ASC; PageResponse<LeaveRequest> | ADMIN, HR, MANAGER | **No requester-manager scoping in list query:** repository query returns pending requests globally. |
+| Leave decision | POST `/api/v1/manager/leave-requests/{id}/decision` | DecisionRequest; LeaveRequest | ADMIN, HR, MANAGER | Service checks reporting manager or privileged HR/Admin; blocks self-approval except ADMIN. |
+| Attendance adjustment decision | POST `/api/v1/manager/attendance-adjustments/{id}/decision` | AdjustmentDecision; AttendanceAdjustment | ADMIN, HR, MANAGER | Service blocks self-review except ADMIN, but does not verify reviewer is the employee's reporting manager. |
+
+### Generic CRUD contract verified
+
+The shared generic controllers expose:
+- GET collection with query parameters mapped to equality filters and Spring Pageable (default page size 20).
+- GET `/{id}`.
+- POST create (201; request body validated with Jakarta `@Valid`).
+- PUT `/{id}` partial update (null/absent fields are documented as unchanged).
+- DELETE `/{id}` (204).
+
+The exact role and base path depend on each concrete controller and SecurityConfig matcher. A complete concrete-resource table still needs to enumerate each subclass and its DTO/entity type; do not assume every CRUD resource has the same DTO or access policy.
+
+### Additional verified security and contract findings
+
+1. **Manager pending leave data exposure:** the pending endpoint is available to all MANAGER-role users and calls an unscoped `findByStatus(PENDING)`. The decision service later checks the reporting relationship, but that does not protect the list response. Scope the query to the authenticated manager's direct reports, or explicitly define an HR/admin-only global queue plus a manager-scoped queue. Add cross-manager negative tests.
+2. **Attendance adjustment review scope:** URL matcher permits ADMIN/HR/MANAGER. Service prevents self-review but does not check reporting relationship. If manager reviews are intended to be limited to their reports, enforce that in the service before release.
+3. **Permission claim is not endpoint enforcement:** inspected SecurityConfig converts only the JWT `roles` claim to ROLE_ authorities. Permission codes are not consulted by these URL matchers.
+4. **CSRF is disabled:** this is consistent with the current stateless Bearer-token API. If a Next.js BFF moves the token into an automatically attached cookie, CSRF/origin protection must be implemented at the BFF boundary; do not simply forward the current CSRF-disabled assumption to cookie-authenticated routes.
+5. **CORS:** configured allowed methods are GET, POST, PUT, DELETE, OPTIONS; allowed headers are Authorization, Content-Type, X-Request-Id. The inspected config does not enable credentialed cross-origin cookies, which is compatible with a same-origin BFF design.
+6. **Attendance work mode:** CheckInRequest accepts a nullable string without a DTO-level allowed-value constraint. The service uppercases but does not restrict values to OFFICE/REMOTE/HYBRID. Frontend may constrain choices for usability, but backend validation should be authoritative.
+7. **Leave days:** service computes weekdays, checks the requested amount is positive and no greater than weekdays, rejects cross-calendar-year requests, overlaps and insufficient paid balance. It does not inspect a holiday calendar in the inspected workflow. UI must display backend-returned requestedDays and balances rather than calculating a competing authoritative amount.
+8. **Task status:** self-service status changes are limited to currently assigned tasks and an explicit five-value status allowlist; this is a verified ownership boundary.
+
+### Schema recovery evidence
+
+The backend Git history identifies commit `371596fab04ac4b2c53ec0686094b5fe64b1e980` (message: `db folder clearede`, 2026-11-20) as the commit that removed `database/schema.sql`. Its commit diff contains the complete deleted 600-line SQL file. This proves the artifact is recoverable from Git history, not that it is still authoritative for the current entity model or deployed Supabase database.
+
+**Next schema action:** compare the recovered SQL, current JPA entities and the actual non-production database catalog. Then establish versioned migrations from a reviewed baseline. Do not restore/run the historical file blindly and do not execute DDL against production during this audit.
+
+### Remaining Phase 0 work
+
+- Complete concrete CRUD controller inventory (each base path, entity/DTO type, HTTP method and role matcher).
+- Inspect all DTO constraints and service-level ownership/authorization checks, especially HR/admin resource operations.
+- Compare the historical SQL with current entities and a verified development database schema.
+- Verify the actual development API, hosting runtime and environment configuration without exposing secrets.
+- Add backend tests for manager queue scoping, manager adjustment review scope, employee ownership, role gates, and session/logout behavior before frontend integration.

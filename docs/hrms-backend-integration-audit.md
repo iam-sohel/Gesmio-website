@@ -504,3 +504,36 @@ This table reports URL-level matchers, not inferred product intent. More specifi
 ### Controller inventory completeness and limits
 
 The 51-class inventory is complete for controller filenames in the inspected backend `main` tree. It identifies all concrete base routes and generic CRUD inheritance. It does **not** claim every resource DTO field, database constraint, repository query, or service authorization rule has been audited line-by-line. Those remain part of Phase 0 before any HRMS screen uses the resource.
+
+
+## 13. Security remediation work opened (2026-12-22)
+
+A separate backend-only draft pull request has been opened from an isolated branch:
+
+- Backend PR: https://github.com/iam-sohel/Gesmio-Backend/pull/4
+- Branch: `fix/hrms-authorization-isolation-20261222`
+- Base: backend `main` at `1381d0f34c4675d6aff376c8e5cc53393cb3f9eb`
+- Head: `7f3f11a5f8224bade15d69b695955bfba2fc8a14`
+- Status: draft, not merged.
+
+### Changes currently proposed
+
+1. SecurityConfig explicitly restricts generic support ticket/comment and document/document-permission GET routes to ADMIN/HR. Employee self-service under `/api/v1/me/**` remains separate.
+2. Manager pending leave queue now resolves the authenticated manager's employee profile and queries pending requests only for active direct reports. HR/Admin retain the global queue.
+3. Attendance adjustment review now checks that a non-privileged reviewer is the active reporting manager of the employee whose attendance record is being adjusted. HR/Admin retain privileged review.
+
+### Validation and remaining blockers
+
+- The five source-file edits are present on the isolated backend branch.
+- The changes have been source-reviewed against current entities/repositories, but **no automated tests have been added or run yet**.
+- No backend CI workflow exists in the inspected backend main tree.
+- Existing `@SpringBootTest contextLoads()` depends on application environment/database configuration, so it is not a safe substitute for deterministic isolated authorization tests.
+- The draft PR explicitly blocks merge until authorization tests and CI pass.
+- No database, schema, credentials, production environment, or default branch was changed.
+
+### Required next validation
+
+1. Add deterministic tests for employee-vs-HR/Admin support/document reads, manager leave queue isolation, manager attendance review isolation, and legitimate direct-report approvals.
+2. Add backend CI that compiles and runs deterministic tests without production credentials or a live Supabase database.
+3. Run the complete Maven verification suite and inspect the resulting CI run.
+4. Review any compatibility impact of restricting generic document/support reads before merge.

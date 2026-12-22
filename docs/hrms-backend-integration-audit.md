@@ -412,3 +412,95 @@ The backend Git history identifies commit `371596fab04ac4b2c53ec0686094b5fe64b1e
 - Compare the historical SQL with current entities and a verified development database schema.
 - Verify the actual development API, hosting runtime and environment configuration without exposing secrets.
 - Add backend tests for manager queue scoping, manager adjustment review scope, employee ownership, role gates, and session/logout behavior before frontend integration.
+
+
+## 12. Full controller inventory and authorization matcher review
+
+A recursive inventory of the current backend `main` found **51 controller classes** (including the two shared generic base controllers). All concrete controller class-level route mappings were enumerated. Unless stated otherwise, CRUD subclasses inherit GET collection, GET by UUID, POST create, PUT partial update and DELETE by UUID from the shared base controllers.
+
+### Concrete CRUD resources
+
+| Area | Base route | Controller / entity | CRUD base |
+|---|---|---|---|
+| Administration | `/api/v1/administration/platform-settings` | PlatformSettingController / PlatformSetting | Full CRUD |
+| Announcements | `/api/v1/announcements/announcements` | AnnouncementController / Announcement | Full CRUD |
+| Announcements | `/api/v1/announcements/announcement-targets` | AnnouncementTargetController / AnnouncementTarget | Full CRUD |
+| Attendance | `/api/v1/attendance/attendance-adjustments` | AttendanceAdjustmentController / AttendanceAdjustment | Read-only |
+| Attendance | `/api/v1/attendance/attendance-records` | AttendanceRecordController / AttendanceRecord | Read-only |
+| Audit | `/api/v1/audit/audit-logs` | AuditLogController / AuditLog | Read-only |
+| Authorization | `/api/v1/authorization/permissions` | PermissionController / Permission | Full CRUD |
+| Authorization | `/api/v1/authorization/roles` | RoleController / Role | Full CRUD |
+| Authorization | `/api/v1/authorization/role-permissions` | RolePermissionController / RolePermission | Full CRUD |
+| Authorization | `/api/v1/authorization/user-roles` | UserRoleController / UserRole | Full CRUD |
+| Documents | `/api/v1/documents/documents` | DocumentController / Document | Full CRUD |
+| Documents | `/api/v1/documents/document-permissions` | DocumentPermissionController / DocumentPermission | Full CRUD |
+| Employees | `/api/v1/employees/employees` | EmployeeController / Employee | Full CRUD |
+| Employees | `/api/v1/employees/employment-records` | EmploymentRecordController / EmploymentRecord | Full CRUD |
+| Employees | `/api/v1/employees/reporting-relationships` | ReportingRelationshipController / ReportingRelationship | Full CRUD |
+| Identity | `/api/v1/identity/users` | UserController / User | Custom CRUD + reset-password action |
+| Identity | `/api/v1/identity/mfa-credentials` | MfaCredentialController / MfaCredential | Full CRUD |
+| Leave | `/api/v1/leave/leave-approvals` | LeaveApprovalController / LeaveApproval | Read-only |
+| Leave | `/api/v1/leave/leave-balances` | LeaveBalanceController / LeaveBalance | Full CRUD |
+| Leave | `/api/v1/leave/leave-balance-transactions` | LeaveBalanceTransactionController / LeaveBalanceTransaction | Read-only |
+| Leave | `/api/v1/leave/leave-policies` | LeavePolicyController / LeavePolicy | Full CRUD |
+| Leave | `/api/v1/leave/leave-requests` | LeaveRequestController / LeaveRequest | Read-only |
+| Organization | `/api/v1/organization/departments` | DepartmentController / Department | Full CRUD |
+| Organization | `/api/v1/organization/designations` | DesignationController / Designation | Full CRUD |
+| Products | `/api/v1/products/products` | ProductController / Product | Full CRUD |
+| Products | `/api/v1/products/product-teams` | ProductTeamController / ProductTeam | Full CRUD |
+| Projects | `/api/v1/projects/milestones` | MilestoneController / Milestone | Full CRUD |
+| Projects | `/api/v1/projects/projects` | ProjectController / Project | Full CRUD |
+| Projects | `/api/v1/projects/project-members` | ProjectMemberController / ProjectMember | Full CRUD |
+| Recruitment | `/api/v1/recruitment/candidates` | CandidateController / Candidate | Full CRUD |
+| Recruitment | `/api/v1/recruitment/candidate-documents` | CandidateDocumentController / CandidateDocument | Full CRUD |
+| Recruitment | `/api/v1/recruitment/interviews` | InterviewController / Interview | Full CRUD |
+| Recruitment | `/api/v1/recruitment/interview-feedback` | InterviewFeedbackController / InterviewFeedback | Full CRUD |
+| Recruitment | `/api/v1/recruitment/job-applications` | JobApplicationController / JobApplication | Full CRUD |
+| Recruitment | `/api/v1/recruitment/job-offers` | JobOfferController / JobOffer | Full CRUD |
+| Recruitment | `/api/v1/recruitment/job-openings` | JobOpeningController / JobOpening | Full CRUD |
+| Support | `/api/v1/support/support-categories` | SupportCategoryController / SupportCategory | Full CRUD |
+| Support | `/api/v1/support/support-ticket-comments` | SupportTicketCommentController / SupportTicketComment | Read-only |
+| Support | `/api/v1/support/support-tickets` | SupportTicketController / SupportTicket | Read-only |
+| Tasks | `/api/v1/tasks/task-assignments` | TaskAssignmentController / TaskAssignment | Full CRUD |
+| Tasks | `/api/v1/tasks/tasks` | TaskController / Task | Full CRUD |
+
+### Custom controller routes already inventoried
+
+The custom routes are the auth, employee self-service, manager approval, notification, support comment, and task-status operations listed in Section 11. Shared base classes add routes as follows:
+
+- `ReadOnlyCrudController<T>`: GET collection (pageable plus equality query filters) and GET `/{id}`.
+- `CrudController<T>`: adds POST create (201, Jakarta validation), PUT `/{id}` (partial update), DELETE `/{id}` (204).
+- The base controller's PUT method does not carry `@Valid` in the inspected source; DTO/entity validation behavior for updates therefore needs explicit tests.
+
+### Actual URL matcher policy (SecurityConfig)
+
+This table reports URL-level matchers, not inferred product intent. More specific matchers are evaluated in declaration order.
+
+| Route family | GET access | Write access |
+|---|---|---|
+| `/api/v1/auth/login` | N/A | Public POST login only |
+| `/api/v1/me/**`, `/api/v1/auth/**` | Any authenticated user | Any authenticated user |
+| `/api/v1/manager/**` | ADMIN, HR, MANAGER | ADMIN, HR, MANAGER |
+| `/api/v1/identity/**`, `/authorization/**`, `/administration/**`, `/audit/**` | ADMIN | ADMIN |
+| `/api/v1/recruitment/**` | ADMIN, HR | ADMIN, HR |
+| `/api/v1/organization/**`, `/employees/**`, `/announcements/**` | Any authenticated user | ADMIN, HR |
+| `/api/v1/leave/leave-policies/**` | Any authenticated user | Falls through to later leave write matcher: ADMIN, HR |
+| `/api/v1/support/support-categories/**` | Any authenticated user | ADMIN, HR |
+| `/api/v1/products/**`, `/projects/**`, `/tasks/**` | Any authenticated user | ADMIN, HR, MANAGER |
+| `/api/v1/leave/**`, `/attendance/**` | ADMIN, HR, MANAGER | ADMIN, HR |
+| `/api/v1/support/**`, `/documents/**` | **Any authenticated user by fallback** | ADMIN, HR |
+| All other routes | Any authenticated user | Any authenticated user |
+
+### Additional high-priority authorization concern
+
+**B-11 — Generic support/document read endpoints are authenticated-only, not role- or ownership-scoped at the URL layer.** The `/api/v1/support/support-tickets`, `/support-ticket-comments`, `/api/v1/documents/documents`, and `/document-permissions` collection/detail GET routes do not match the narrower support-category read matcher or a role-restricted read matcher. They therefore reach `.anyRequest().authenticated()`. Their shared read-only controller accepts arbitrary equality filters but does not itself enforce row ownership. Unless a concrete service adds an independent scope (not established by the controller/base-class inspection), an employee may be able to enumerate records outside their own scope.
+
+**Action:** inspect the concrete CrudService wiring and repositories for these entities, then add service-level ownership/role scoping and negative tests. Until verified, do not expose these generic collection endpoints to the employee UI. This is a source-level access-control concern, not a confirmed live data disclosure.
+
+**B-12 — Generic fallback is broader than a role matrix implies.** Any endpoint not covered by a specific matcher is authenticated-only, including future routes added without a SecurityConfig update. Prefer explicit deny-by-default matchers for protected module families and test each controller method/role combination.
+
+**B-13 — Generic update validation is not explicit.** Shared PUT update does not use `@Valid`, unlike POST create. Confirm service/entity validation and add update validation tests; add `@Valid` if appropriate after compatibility review.
+
+### Controller inventory completeness and limits
+
+The 51-class inventory is complete for controller filenames in the inspected backend `main` tree. It identifies all concrete base routes and generic CRUD inheritance. It does **not** claim every resource DTO field, database constraint, repository query, or service authorization rule has been audited line-by-line. Those remain part of Phase 0 before any HRMS screen uses the resource.

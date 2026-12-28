@@ -29,3 +29,24 @@ npm run start      # Serve the production build locally
 npm run lint       # Run ESLint
 npm run typecheck  # Run strict TypeScript validation
 ```
+
+
+## HRMS frontend foundation
+
+The protected HRMS area is being added alongside the existing public corporate website. The public homepage remains at `/`; HRMS sign-in is at `/hrms/login`.
+
+Configure the server-only API origin in the local environment:
+
+```bash
+GESMIO_API_BASE_URL=http://localhost:8080
+```
+
+Set `GESMIO_API_BASE_URL` to the approved backend origin in the deployment environment. Do not prefix this variable with `NEXT_PUBLIC_`; the browser must not call the backend directly or receive its session token.
+
+The Next.js server routes proxy authentication to the existing backend contracts:
+- `POST /api/v1/auth/login`
+- `GET /api/v1/auth/me`
+
+The access token is stored in an HttpOnly, SameSite=Lax cookie and is never returned to client-side JavaScript. The frontend does not implement its own authentication, role, permission, or employee business rules.
+
+**Current security limitation:** the backend does not yet expose a verified token-revocation/logout contract or login rate limiting. The current sign-out action clears this browser's cookie only; it does not revoke an already-issued JWT before its expiry. Do not treat this foundation as production authentication signoff until those backend controls are available and verified. Password reset, MFA, and file upload are not represented as working frontend features.

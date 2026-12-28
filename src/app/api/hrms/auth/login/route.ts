@@ -4,6 +4,10 @@ const COOKIE = "gesmio_hrms_session";
 const apiBase = () => process.env.GESMIO_API_BASE_URL?.trim().replace(/\/+$/, "");
 
 export async function POST(request: NextRequest) {
+  if (request.headers.get("origin") !== request.nextUrl.origin) {
+    return NextResponse.json({ message: "Invalid request origin." }, { status: 403 });
+  }
+
   const base = apiBase();
   if (!base) return NextResponse.json({ message: "HRMS API is not configured." }, { status: 503 });
 

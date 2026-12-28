@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import styles from "./LoginForm.module.css";
 
@@ -31,7 +32,7 @@ export function LoginForm() {
 
   return (
     <section className={styles.shell} aria-labelledby="login-title">
-      <a className={styles.brand} href="/" aria-label="Gesmio home">GESMIO<span>.</span></a>
+      <Link className={styles.brand} href="/" aria-label="Gesmio home">GESMIO<span>.</span></Link>
       <div className={styles.panel}>
         <p className={styles.eyebrow}>PEOPLE & WORKPLACE</p>
         <h1 id="login-title">Welcome back.</h1>
@@ -52,7 +53,7 @@ export function LoginForm() {
         </form>
         <p className={styles.footnote}>Access is managed by your assigned Gesmio account role.</p>
       </div>
-      <a className={styles.backLink} href="/">← Back to Gesmio</a>
+      <Link className={styles.backLink} href="/">← Back to Gesmio</Link>
     </section>
   );
 }

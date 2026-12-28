@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SignOutButton } from "@/components/hrms/SignOutButton";
 import styles from "./workspace.module.css";
@@ -17,7 +18,6 @@ export default async function HrmsWorkspacePage() {
   const base = process.env.GESMIO_API_BASE_URL?.trim().replace(/\/+$/, "");
   if (!token || !base) redirect("/hrms/login");
 
-  let profile: Profile;
   let response: Response;
   try {
     response = await fetch(`${base}/api/v1/auth/me`, {
@@ -29,12 +29,12 @@ export default async function HrmsWorkspacePage() {
   }
   if (response.status === 401 || response.status === 403) redirect("/hrms/login");
   if (!response.ok) throw new Error("Unable to load your HRMS profile.");
-  profile = await response.json();
+  const profile = (await response.json()) as Profile;
 
   return (
     <main id="main-content" className={styles.page}>
       <header className={styles.header}>
-        <a className={styles.brand} href="/">GESMIO<span>.</span></a>
+        <Link className={styles.brand} href="/">GESMIO<span>.</span></Link>
         <SignOutButton />
       </header>
       <section className={styles.content}>

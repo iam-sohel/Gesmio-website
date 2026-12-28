@@ -1,0 +1,235 @@
+.notificationsPage {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-base);
+}
+
+.headerActions {
+  display: flex;
+  gap: 10px;
+}
+
+.markAllButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.markAllButton:hover:not(:disabled) {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.markAllButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.errorInline {
+  padding: 12px;
+  border: 1px solid rgba(255, 112, 112, 0.32);
+  border-radius: var(--radius-sm);
+  color: #ffb0b0;
+  background: rgba(150, 35, 35, 0.12);
+  font-size: var(--font-size-sm);
+}
+
+.notificationsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.countBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.notificationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notificationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.notificationItem:hover {
+  border-color: rgba(128, 101, 255, 0.25);
+  box-shadow: var(--shadow-1);
+}
+
+.notificationItem:focus {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.notificationItem.unread {
+  background: rgba(128, 101, 255, 0.06);
+  border-color: rgba(128, 101, 255, 0.2);
+}
+
+.notificationContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notificationTitle {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.notificationMessage {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.notificationMeta {
+  display: flex;
+  gap: 12px;
+  font-size: var(--font-size-xs);
+  color: var(--muted-2);
+}
+
+.readStatus {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.markReadButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--mint);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.markReadButton:hover:not(:disabled) {
+  border-color: var(--border);
+  background: rgba(39, 216, 193, 0.08);
+}
+
+.markReadButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.loadingState,
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+  gap: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.errorState button {
+  margin-top: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--mint);
+  font-weight: 650;
+  font-size: var(--font-size-sm);
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .headerActions {
+    justify-content: flex-end;
+  }
+
+  .markAllButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -174,6 +174,8 @@ function StatusSelector({
   onUpdate: (taskId: string, status: string) => void;
 }) {
   const STATUSES = ["TODO", "IN_PROGRESS", "BLOCKED", "IN_REVIEW", "DONE"];
+  // Duplicated from backend MeTaskController.STATUSES. No backend endpoint
+  // exposes valid task statuses, so the frontend must mirror them here.
   const [open, setOpen] = useState(false);
 
   return (

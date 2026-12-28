@@ -30,7 +30,10 @@ async function loadProfile(): Promise<HrmsProfile> {
 
   const result = await getProfile();
   if ("error" in result) {
-    if (result.error.status === 401 || result.error.status === 403) {
+    // 401 means the session is expired; redirect to login.
+    // 403 means authenticated but not authorized — keep the session,
+    // surface the error to the UI instead of destroying the session.
+    if (result.error.status === 401) {
       redirect("/hrms/login");
     }
     throw new Error(result.error.message ?? "Unable to load your profile.");

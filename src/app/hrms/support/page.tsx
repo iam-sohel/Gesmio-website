@@ -287,19 +287,19 @@ export default function SupportPage() {
         <form className={styles.createForm} onSubmit={createTicket}>
           <div className={styles.formGrid}>
             <div className={styles.formField}>
-              <label htmlFor="categoryId">Category</label>
-              <select
+              <label htmlFor="categoryId">Category ID (optional)</label>
+              <input
                 id="categoryId"
+                type="text"
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
                 disabled={submitting}
-              >
-                <option value="">Select category</option>
-                <option value="general">General</option>
-                <option value="technical">Technical</option>
-                <option value="billing">Billing</option>
-                <option value="access">Access & Permissions</option>
-              </select>
+                placeholder="Category UUID"
+                maxLength={36}
+              />
+              <p className={styles.categoryHint}>
+                Optional category UUID. Leave blank if unassigned.
+              </p>
             </div>
             <div className={styles.formField}>
               <label htmlFor="subject">Subject</label>

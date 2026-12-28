@@ -16,7 +16,7 @@ export class HrmsClientError extends Error {
 }
 
 async function handleResponse<T>(response: Response): Promise<T> {
-  if (response.status === 401 || response.status === 403) {
+  if (response.status === 401) {
     // Session expired — full redirect is appropriate here; useRouter is not
     // available in this utility module.
     if (typeof window !== "undefined") {
@@ -25,6 +25,8 @@ async function handleResponse<T>(response: Response): Promise<T> {
     }
     throw new HrmsClientError("Session expired.", response.status);
   }
+  // 403 means authenticated but not authorized — the session is still valid.
+  // Do not redirect or destroy the session; surface the error to the UI.
   if (!response.ok) {
     throw new HrmsClientError(
       `Request failed with status ${response.status}`,

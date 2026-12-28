@@ -83,8 +83,8 @@ export default function AttendancePage() {
       await hrmsClientPost<AttendanceAdjustment>("/me/attendance/adjustments", {
         attendanceRecordId: adjustmentRecordId,
         reason: adjustmentReason,
-        newCheckInAt: newCheckInAt || undefined,
-        newCheckOutAt: newCheckOutAt || undefined,
+        newCheckInAt: newCheckInAt ? toUtcIso(newCheckInAt) : undefined,
+        newCheckOutAt: newCheckOutAt ? toUtcIso(newCheckOutAt) : undefined,
       });
       setSuccess("Adjustment request submitted.");
       setAdjustmentRecordId("");
@@ -262,6 +262,15 @@ function qs(from: string, to: string): string {
   if (to) params.set("to", to);
   const s = params.toString();
   return s ? `?${s}` : "";
+}
+
+/**
+ * Convert a `datetime-local` input value (local time, no timezone) to a UTC
+ * ISO string. The backend AttendanceDtos.AdjustmentRequest expects `Instant`
+ * (UTC) for newCheckInAt / newCheckOutAt.
+ */
+function toUtcIso(localDateTime: string): string {
+  return new Date(localDateTime).toISOString();
 }
 
 function extractMessage(err: unknown): string {

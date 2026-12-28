@@ -1,0 +1,36 @@
+.shell {
+  display:flex; width:min(100% - 40px,480px); min-height:100vh; margin:0 auto;
+  padding:42px 0 30px; flex-direction:column; justify-content:space-between;
+}
+.brand { width:fit-content; color:var(--text); font-size:1.12rem; font-weight:800; letter-spacing:.16em; }
+.brand span { color:var(--mint); }
+.panel {
+  padding:clamp(28px,7vw,48px); border:1px solid var(--border-strong);
+  border-radius:var(--radius-lg);
+  background:linear-gradient(145deg,rgba(29,35,48,.94),rgba(15,18,24,.98));
+  box-shadow:var(--shadow-2);
+}
+.eyebrow { margin-bottom:16px; color:var(--mint); font-size:var(--font-size-xs); font-weight:700; letter-spacing:.16em; }
+.panel h1 { margin-bottom:12px; font-size:clamp(2.2rem,7vw,3.2rem); }
+.intro { max-width:34ch; margin-bottom:32px; font-size:var(--font-size-sm); }
+.form { display:grid; gap:10px; }
+.form label { margin-top:8px; color:var(--text-soft); font-size:var(--font-size-sm); font-weight:600; }
+.form input {
+  width:100%; min-height:50px; padding:0 15px; border:1px solid var(--border-strong);
+  border-radius:var(--radius-sm); outline:none; color:var(--text); background:rgba(6,7,10,.72);
+}
+.form input:focus { border-color:var(--mint); }
+.form input::placeholder { color:var(--muted-2); }
+.form button {
+  display:flex; min-height:52px; margin-top:14px; padding:0 18px; align-items:center;
+  justify-content:space-between; border:0; border-radius:var(--radius-pill);
+  color:var(--black); background:var(--mint); font-weight:750;
+  transition:transform var(--duration-fast) var(--ease),opacity var(--duration-fast) var(--ease);
+}
+.form button:hover:not(:disabled) { transform:translateY(-2px); }
+.form button:disabled { cursor:wait; opacity:.65; }
+.error { padding:11px 13px; border:1px solid rgba(255,112,112,.32); border-radius:var(--radius-sm); color:#ffb0b0; background:rgba(150,35,35,.12); font-size:var(--font-size-sm); }
+.footnote { margin-top:25px; color:var(--muted-2); font-size:var(--font-size-xs); text-align:center; }
+.backLink { width:fit-content; color:var(--muted); font-size:var(--font-size-sm); }
+.backLink:hover { color:var(--text); }
+@media(max-width:520px) { .shell { width:min(100% - 28px,480px); padding-top:24px; } .panel { padding:28px 22px; } }

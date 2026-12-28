@@ -1,0 +1,7 @@
+.button {
+  min-height:40px; padding:0 16px; border:1px solid var(--border-strong);
+  border-radius:var(--radius-pill); color:var(--text-soft); background:var(--surface);
+  font-size:var(--font-size-sm); font-weight:650;
+}
+.button:hover:not(:disabled) { border-color:var(--mint); color:var(--mint); }
+.button:disabled { cursor:wait; opacity:.6; }

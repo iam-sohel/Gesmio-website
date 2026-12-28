@@ -8,23 +8,13 @@ import { ProductsSection } from "@/components/sections/ProductsSection";
 import { TechnologySection } from "@/components/sections/TechnologySection";
 import { VisionSection } from "@/components/sections/VisionSection";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Gesmio — Home",
-  },
-};
+export const metadata: Metadata = { title: { absolute: "Gesmio — Home" } };
 
 export default function HomePage() {
   return (
     <main id="main-content">
-      <HeroSection />
-      <AboutSection />
-      <ProductsSection />
-      <TechnologySection />
-      <LabsSection />
-      <PhilosophySection />
-      <VisionSection />
-      <ContactSection />
+      <HeroSection /><AboutSection /><ProductsSection /><TechnologySection />
+      <LabsSection /><PhilosophySection /><VisionSection /><ContactSection />
     </main>
   );
 }

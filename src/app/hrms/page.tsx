@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import HrmsShell from "@/components/hrms/HrmsShell";
-import { getProfile } from "@/lib/hrms-api";
+import { getProfileServer } from "@/lib/hrms-server-api";
 import type { HrmsProfile } from "@/types/hrms";
 import styles from "./dashboard.module.css";
 
@@ -30,7 +30,7 @@ function QuickAction({
 }
 
 export default async function DashboardPage(): Promise<React.ReactNode> {
-  const profileResult = await getProfile();
+  const profileResult = await getProfileServer();
   if ("error" in profileResult) {
     return (
       <HrmsShell>
@@ -38,7 +38,7 @@ export default async function DashboardPage(): Promise<React.ReactNode> {
       </HrmsShell>
     );
   }
-  const profile: HrmsProfile = profileResult.data.user;
+  const profile: HrmsProfile = profileResult.data;
 
   return (
     <HrmsShell>

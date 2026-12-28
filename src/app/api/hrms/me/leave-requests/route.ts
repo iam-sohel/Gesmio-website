@@ -5,7 +5,7 @@ const apiBase = () => process.env.GESMIO_API_BASE_URL?.trim().replace(/\/+$/, ""
 
 export async function GET(request: NextRequest) {
   const origin = request.headers.get("origin");
-  if (origin !== request.nextUrl.origin) {
+  if (origin && origin !== request.nextUrl.origin) {
     return NextResponse.json({ message: "Invalid request origin." }, { status: 403 });
   }
 
@@ -32,8 +32,15 @@ export async function GET(request: NextRequest) {
       return response;
     }
     if (!upstream.ok) {
+      let message = "Unable to load leave requests.";
+      try {
+        const error = await upstream.json();
+        if (typeof error.detail === "string") message = error.detail;
+        else if (typeof error.message === "string") message = error.message;
+      } catch {}
+
       return NextResponse.json(
-        { message: "Unable to load leave requests." },
+        { message },
         { status: upstream.status >= 500 ? 502 : upstream.status },
       );
     }

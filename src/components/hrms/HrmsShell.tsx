@@ -1,10 +1,10 @@
-"use server";
+﻿"use server";
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { SignOutButton } from "@/components/hrms/SignOutButton";
-import { getProfile } from "@/lib/hrms-api";
+import { getProfileServer } from "@/lib/hrms-server-api";
 import type { HrmsProfile } from "@/types/hrms";
 import styles from "./HrmsShell.module.css";
 
@@ -28,7 +28,7 @@ async function loadProfile(): Promise<HrmsProfile> {
     redirect("/hrms/login");
   }
 
-  const result = await getProfile();
+  const result = await getProfileServer();
   if ("error" in result) {
     // 401 means the session is expired; redirect to login.
     // 403 means authenticated but not authorized — keep the session,
@@ -38,7 +38,7 @@ async function loadProfile(): Promise<HrmsProfile> {
     }
     throw new Error(result.error.message ?? "Unable to load your profile.");
   }
-  return result.data.user;
+  return result.data;
 }
 
 export default async function HrmsShell({

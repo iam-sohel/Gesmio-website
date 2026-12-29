@@ -54,7 +54,7 @@ export default function ProductsPage() {
       <section className={styles.cta}>
         <div className={styles.ctaInner}>
           <p className={styles.eyebrow}>HAVE A PRODUCT IDEA?</p>
-          <h2>Let's build what comes next.</h2>
+          <h2>Let&apos;s build what comes next.</h2>
           <p>For partnerships, product enquiries and collaboration opportunities, get in touch with Gesmio.</p>
           <div className={styles.actions}>
             <Button href="mailto:hello@gesmio.com" variant="primary">Start a conversation</Button>

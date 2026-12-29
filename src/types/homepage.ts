@@ -31,7 +31,7 @@ export interface StatItem {
 
 export interface FooterLinkItem {
   label: string;
-  href?: `#${SectionId}`;
+  href?: `#${SectionId}` | "/products" | "/products/nextcart";
   unresolvedNote?: string;
 }
 

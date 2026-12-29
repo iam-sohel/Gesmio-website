@@ -28,48 +28,28 @@ export function ProductsSection() {
         <Reveal>
           <article className={styles.productCard}>
             <div className={styles.productContent}>
-              <div className={styles.productLabel}>
-                {FEATURED_PRODUCT.label}
-              </div>
-
+              <div className={styles.productLabel}>{FEATURED_PRODUCT.label}</div>
               <h3>{FEATURED_PRODUCT.name}</h3>
-
-              <div className={styles.productStatus}>
-                {FEATURED_PRODUCT.status}
-              </div>
-
+              <div className={styles.productStatus}>{FEATURED_PRODUCT.status}</div>
               <p>{FEATURED_PRODUCT.description}</p>
-
               <div className={styles.productTags}>
                 {FEATURED_PRODUCT.tags.map((tag) => (
-                  <span key={tag} className={surfaces.pillTag}>
-                    {tag}
-                  </span>
+                  <span key={tag} className={surfaces.pillTag}>{tag}</span>
                 ))}
               </div>
-
               <div className={styles.productActions}>
-                <Button
-                  type="button"
-                  variant="primary"
-                  aria-disabled="true"
-                  data-unresolved-target="Gesmio-NextCart-Figma.html"
-                  title={FEATURED_PRODUCT.unresolvedNote}
-                >
+                <Button href="/products/nextcart" variant="primary">
                   {FEATURED_PRODUCT.ctaLabel}
                 </Button>
               </div>
             </div>
-
             <div className={styles.productVisual} aria-hidden="true">
               <div className={styles.nextcartWindow}>
                 <div className={styles.windowBar}>NEXTCART</div>
                 <div className={styles.windowContent}>
                   <div className={styles.windowSidebar} />
                   <div className={styles.windowProducts}>
-                    {PREVIEW_TILES.map((tile) => (
-                      <div key={tile} />
-                    ))}
+                    {PREVIEW_TILES.map((tile) => <div key={tile} />)}
                   </div>
                 </div>
               </div>
@@ -82,14 +62,7 @@ export function ProductsSection() {
             <Eyebrow>{UPCOMING_HEADER.eyebrow}</Eyebrow>
             <h3>{UPCOMING_HEADER.title}</h3>
           </div>
-
-          <Button
-            type="button"
-            variant="secondary"
-            aria-disabled="true"
-            data-unresolved-target="Gesmio-Upcoming-Product-Figma.html"
-            title={UPCOMING_HEADER.unresolvedNote}
-          >
+          <Button href="/products" variant="secondary">
             {UPCOMING_HEADER.ctaLabel}
           </Button>
         </div>
@@ -97,9 +70,7 @@ export function ProductsSection() {
         <div className={styles.upcomingGrid}>
           {UPCOMING_PRODUCTS.map((item) => (
             <Reveal key={item.label}>
-              <article
-                className={`${surfaces.cardSurface} ${styles.upcomingCard}`}
-              >
+              <article className={`${surfaces.cardSurface} ${styles.upcomingCard}`}>
                 <span>{item.label}</span>
                 <h4>{item.title}</h4>
                 <p>{item.description}</p>

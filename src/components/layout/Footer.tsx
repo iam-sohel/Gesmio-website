@@ -16,7 +16,12 @@ export function Footer() {
             <h4>{column.heading}</h4>
             {column.links.map((link) =>
               link.href ? (
-                <a key={link.label} href={link.href}>
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={link.href.startsWith("https://") ? "_blank" : undefined}
+                  rel={link.href.startsWith("https://") ? "noopener noreferrer" : undefined}
+                >
                   {link.label}
                 </a>
               ) : (

@@ -120,7 +120,7 @@
   perspective: 1000px;
 }
 
-.nextcartWindow {
+.havlookPanel {
   position: relative;
   width: 100%;
   height: 370px;
@@ -140,7 +140,7 @@
     box-shadow 550ms ease;
 }
 
-.productCard:hover .nextcartWindow {
+.productCard:hover .havlookPanel {
   transform: translateY(-5px) rotateY(-3deg) rotateX(1deg);
   box-shadow:
     0 45px 105px rgba(0, 0, 0, 0.56),
@@ -257,7 +257,7 @@
     margin-top: var(--space-4);
   }
 
-  .nextcartWindow {
+  .havlookPanel {
     max-width: 760px;
     margin-inline: auto;
   }
@@ -291,12 +291,12 @@
     overflow: hidden;
   }
 
-  .nextcartWindow {
+  .havlookPanel {
     height: 300px;
     transform: none;
   }
 
-  .productCard:hover .nextcartWindow {
+  .productCard:hover .havlookPanel {
     transform: translateY(-3px);
   }
 
@@ -349,13 +349,63 @@
 @media (prefers-reduced-motion: reduce) {
   .productCard,
   .productCard::after,
-  .nextcartWindow,
+  .havlookPanel,
   .windowProducts div {
     transition: none;
   }
 
-  .productCard:hover .nextcartWindow,
+  .productCard:hover .havlookPanel,
   .windowProducts div:hover {
     transform: none;
   }
+}
+
+.marketplaceIntro {
+  padding: 30px 24px 18px;
+}
+
+.marketplaceIntro strong {
+  display: block;
+  color: #f5f6fa;
+  font-size: clamp(20px, 2.5vw, 29px);
+  letter-spacing: -0.045em;
+}
+
+.marketplaceIntro p {
+  margin-top: 8px;
+  color: #a1a8b5;
+  font-size: 13px;
+}
+
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 8px 24px 22px;
+}
+
+.categoryGrid span {
+  padding: 13px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  color: #e7eaf0;
+  font-size: 13px;
+}
+
+.havlookPanel > a {
+  display: inline-flex;
+  gap: 8px;
+  margin: 0 24px 24px;
+  color: var(--mint);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 420px) {
+  .marketplaceIntro { padding: 24px 16px 14px; }
+  .categoryGrid { padding: 8px 16px 18px; gap: 8px; }
+  .categoryGrid span { padding: 11px 10px; font-size: 12px; }
+  .havlookPanel > a { margin-left: 16px; }
 }

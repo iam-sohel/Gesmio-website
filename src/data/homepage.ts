@@ -1,10 +1,5 @@
 import type {
-  FooterColumn,
-  NavItem,
-  ServiceItem,
-  StatItem,
-  TechnologyItem,
-  UpcomingProductItem,
+  FooterColumn, NavItem, ServiceItem, StatItem, TechnologyItem, UpcomingProductItem,
 } from "@/types/homepage";
 
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -19,11 +14,10 @@ export const HERO_CONTENT = {
   eyebrow: "SOFTWARE · PRODUCTS · INNOVATION",
   headingLine1: "We build software",
   headingLine2: "for what's next.",
-  description:
-    "Gesmio is a software product company building modern digital experiences, platforms and products for the world ahead.",
+  description: "Gesmio is a software product company building modern digital experiences, platforms and products for the world ahead.",
   primaryCta: { label: "Explore Products →", href: "#products" as const },
   secondaryCta: { label: "Discover Gesmio", href: "#about" as const },
-  meta: ["01 — SOFTWARE PRODUCTS", "01 — NEXTCART", "2026 →"],
+  meta: ["01 — SOFTWARE PRODUCTS", "01 — HAVLOOK", "2026 →"],
 } as const;
 
 export const SERVICES: readonly ServiceItem[] = [
@@ -33,19 +27,16 @@ export const SERVICES: readonly ServiceItem[] = [
 ];
 
 export const FEATURED_PRODUCT = {
-  label: "PRODUCT 01 · FEATURED",
-  name: "NextCart",
-  status: "IN DEVELOPMENT",
-  description:
-    "A modern e-commerce platform designed to make online shopping smarter, simpler and more personal.",
-  tags: ["E-Commerce", "Web Platform", "Product"],
-  ctaLabel: "Explore NextCart →",
+  label: "PRODUCT 01 · LIVE",
+  name: "HavLook",
+  status: "LIVE MARKETPLACE",
+  description: "An online shopping marketplace bringing electronics, fashion, home and kitchen, beauty, books and more into one place.",
+  tags: ["E-Commerce", "Online Marketplace", "Live Product"],
+  ctaLabel: "Visit HavLook →",
 } as const;
 
 export const UPCOMING_HEADER = {
-  eyebrow: "WHAT'S NEXT",
-  title: "More is coming.",
-  ctaLabel: "Explore What's Next →",
+  eyebrow: "WHAT'S NEXT", title: "More is coming.", ctaLabel: "Explore What's Next →",
 } as const;
 
 export const UPCOMING_PRODUCTS: readonly UpcomingProductItem[] = [
@@ -64,11 +55,8 @@ export const TECHNOLOGIES: readonly TechnologyItem[] = [
 ];
 
 export const LABS_CONTENT = {
-  eyebrow: "GESMIO LABS",
-  headingLine1: "Exploring",
-  headingLine2: "what's next.",
-  description:
-    "Gesmio Labs is where we explore emerging technologies, experimental ideas and potential products before they become part of the Gesmio ecosystem.",
+  eyebrow: "GESMIO LABS", headingLine1: "Exploring", headingLine2: "what's next.",
+  description: "Gesmio Labs is where we explore emerging technologies, experimental ideas and potential products before they become part of the Gesmio ecosystem.",
   tags: ["Artificial Intelligence", "Automation", "Cloud", "Developer Tools", "Data", "Web Platforms"],
 } as const;
 
@@ -80,37 +68,25 @@ export const STATS: readonly StatItem[] = [
 ];
 
 export const CONTACT_CONTENT = {
-  eyebrow: "GET IN TOUCH",
-  headingLine1: "Have an idea",
-  headingLine2: "worth building?",
-  description:
-    "Whether you're interested in our products, partnerships or simply want to talk technology, we'd love to hear from you.",
-  ctaLabel: "Start a Conversation →",
-  emailHref: "mailto:hello@gesmio.com" as const,
+  eyebrow: "GET IN TOUCH", headingLine1: "Have an idea", headingLine2: "worth building?",
+  description: "Whether you're interested in our products, partnerships or simply want to talk technology, we'd love to hear from you.",
+  ctaLabel: "Start a Conversation →", emailHref: "mailto:hello@gesmio.com" as const,
 } as const;
 
 export const FOOTER_COLUMNS: readonly FooterColumn[] = [
-  {
-    heading: "PRODUCTS",
-    links: [
-      { label: "NextCart", href: "/products/nextcart" },
-      { label: "Upcoming Products", href: "/products" },
-    ],
-  },
-  {
-    heading: "COMPANY",
-    links: [
-      { label: "About", href: "#about" },
-      { label: "Technology", href: "#technology" },
-      { label: "Gesmio Labs", href: "#labs" },
-    ],
-  },
-  {
-    heading: "CONNECT",
-    links: [
-      { label: "Contact", href: "#contact" },
-      { label: "GitHub", unresolvedNote: "Official GitHub profile URL required" },
-      { label: "LinkedIn", unresolvedNote: "Official LinkedIn company URL required" },
-    ],
-  },
+  { heading: "PRODUCTS", links: [
+    { label: "HavLook", href: "/products/havlook" },
+    { label: "Shop HavLook", href: "https://havlook.com/" },
+    { label: "Upcoming Products", href: "/products" },
+  ]},
+  { heading: "COMPANY", links: [
+    { label: "About", href: "#about" },
+    { label: "Technology", href: "#technology" },
+    { label: "Gesmio Labs", href: "#labs" },
+  ]},
+  { heading: "CONNECT", links: [
+    { label: "Contact", href: "#contact" },
+    { label: "GitHub", href: "https://github.com/iam-sohel" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/shaik-sohel-43929234a/" },
+  ]},
 ];

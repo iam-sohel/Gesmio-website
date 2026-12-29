@@ -16,7 +16,7 @@ export default function HavLookPage() {
           <p className={styles.eyebrow}>GESMIO PRODUCT 01 · LIVE</p>
           <h1 className={styles.title}>A marketplace for the things you look for.</h1>
           <p className={styles.lead}>
-            HavLook is Gesmio's online shopping marketplace, bringing products
+            HavLook is Gesmio&apos;s online shopping marketplace, bringing products
             across electronics, fashion, home and kitchen, beauty, books and
             more into one place.
           </p>

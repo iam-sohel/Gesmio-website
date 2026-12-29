@@ -6,36 +6,15 @@ export interface NavItem {
   sectionId: SectionId;
 }
 
-export interface ServiceItem {
-  number: string;
-  title: string;
-  description: string;
-}
-
-export interface UpcomingProductItem {
-  label: string;
-  title: string;
-  description: string;
-}
-
-export interface TechnologyItem {
-  category: string;
-  name: string;
-  stack: string;
-}
-
-export interface StatItem {
-  value: string;
-  label: string;
-}
+export interface ServiceItem { number: string; title: string; description: string; }
+export interface UpcomingProductItem { label: string; title: string; description: string; }
+export interface TechnologyItem { category: string; name: string; stack: string; }
+export interface StatItem { value: string; label: string; }
 
 export interface FooterLinkItem {
   label: string;
-  href?: `#${SectionId}` | "/products" | "/products/nextcart";
+  href?: `#${SectionId}` | "/products" | "/products/havlook" | "https://havlook.com/" | "https://github.com/iam-sohel" | "https://www.linkedin.com/in/shaik-sohel-43929234a/";
   unresolvedNote?: string;
 }
 
-export interface FooterColumn {
-  heading: string;
-  links: readonly FooterLinkItem[];
-}
+export interface FooterColumn { heading: string; links: readonly FooterLinkItem[]; }

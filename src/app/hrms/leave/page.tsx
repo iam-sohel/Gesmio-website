@@ -10,6 +10,7 @@ import type {
   LeaveBalance,
   LeavePolicy,
   LeaveRequest,
+  PageResponse,
 } from "@/types/hrms";
 import styles from "./leave.module.css";
 
@@ -39,11 +40,11 @@ export default function LeavePage() {
     try {
       const [balancesData, policiesData, requestsData] = await Promise.all([
         hrmsClientGet<LeaveBalance[]>("/me/leave-balances"),
-        hrmsClientGet<LeavePolicy[]>("/leave/leave-policies"),
+        hrmsClientGet<PageResponse<LeavePolicy>>("/leave/leave-policies"),
         hrmsClientGet<{ content: LeaveRequest[] }>("/me/leave-requests"),
       ]);
       setBalances(balancesData);
-      setPolicies(policiesData);
+      setPolicies(policiesData.content);
       setRequests(requestsData.content ?? []);
     } catch (err) {
       setLoadError(extractMessage(err));

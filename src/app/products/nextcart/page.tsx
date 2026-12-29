@@ -16,7 +16,7 @@ export default function NextCartPage() {
           <h1 className={styles.title}>A more thoughtful online shopping experience.</h1>
           <p className={styles.lead}>NextCart is a modern e-commerce platform being developed by Gesmio, with the ambition to make online shopping smarter, simpler and more personal.</p>
           <div className={styles.meta}><span className={styles.pill}>E-commerce</span><span className={styles.pill}>Digital product</span><span className={styles.pill}>In development</span></div>
-          <div className={styles.actions}><Button href="mailto:hello@gesmio.com?subject=NextCart%20enquiry" variant="primary">Enquire about NextCart</Button><Button href="/#products" variant="secondary">Back to products</Button></div>
+          <div className={styles.actions}><Button href="mailto:hello@gesmio.com?subject=NextCart%20enquiry" variant="primary">Enquire about NextCart</Button><Button href="/" variant="secondary">Back to Gesmio</Button></div>
         </div>
       </section>
       <section className={styles.visualWrap} aria-label="NextCart visual direction"><div className={styles.inner}><div className={styles.visual}><div className={styles.orb} /><span className={styles.visualLabel}>NextCart · Product identity study</span></div></div></section>

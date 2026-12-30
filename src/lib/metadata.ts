@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 
 export const SITE_NAME = "Gesmio";
-export const SITE_TITLE = "Gesmio — Software, Products & Innovation";
+export const SITE_TITLE = "Gesmio — Software & Digital Products";
 export const SITE_DESCRIPTION =
-  "Gesmio is a software product company building modern digital experiences, platforms and products for the world ahead.";
+  "Gesmio designs, builds, and operates software products and digital platforms—anchored by HavLook, our live online shopping marketplace.";
 
 export const baseMetadata: Metadata = {
   title: {
@@ -14,10 +14,11 @@ export const baseMetadata: Metadata = {
   applicationName: SITE_NAME,
   keywords: [
     "Gesmio",
+    "Enterprise Technology",
     "Software Products",
-    "Digital Experiences",
-    "NextCart",
-    "Gesmio Labs",
+    "Digital Platforms",
+    "HavLook",
+    "Product Engineering",
   ],
   openGraph: {
     type: "website",
@@ -27,7 +28,7 @@ export const baseMetadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
@@ -36,6 +37,16 @@ export const baseMetadata: Metadata = {
 export const baseViewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+};
+
+export const marketingViewport: Viewport = {
+  ...baseViewport,
+  themeColor: "#ffffff",
+  colorScheme: "light",
+};
+
+export const hrmsViewport: Viewport = {
+  ...baseViewport,
   themeColor: "#06070a",
   colorScheme: "dark",
 };

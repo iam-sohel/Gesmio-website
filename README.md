@@ -1,24 +1,24 @@
 # Gesmio Website
 
-Corporate website for **Gesmio** (`gesmio.com`), being migrated from a static HTML/CSS/JavaScript implementation to **Next.js App Router + React + strict TypeScript**.
+Corporate website for **Gesmio** (`gesmio.com`), built with **Next.js App Router + React + strict TypeScript + CSS Modules**.
 
-## Migration Status
+## Public Corporate Architecture
 
-- **Foundation:** Next.js App Router, React, strict TypeScript, CSS Modules and design tokens are in place.
-- **Homepage:** The eight primary homepage sections, navigation, footer, reveal effects, counters and hero interactions have been ported into React components.
-- **Legacy reference:** The original `index.html`, `style.css` and `main.js` are intentionally retained during the parity audit. They must not be treated as part of the Next.js runtime.
-- **Open migration items:** Product detail destinations and social profile URLs are not yet available in the repository. Full visual, responsive and accessibility parity still requires browser QA.
-- **CI:** A GitHub Actions workflow validates TypeScript, ESLint and the production build on pull requests and pushes to `main`. Its first run is pending.
-
-Do not remove the legacy reference files until feature parity and browser QA have been signed off.
+- **Route group:** Public corporate pages live under `src/app/(marketing)/` with a dedicated light enterprise design system (`src/styles/corporate-tokens.css`) scoped strictly to `.corporate-root`.
+- **Homepage (`/`):** Executive corporate structure covering Hero, About Gesmio (with distilled principles), Products (HavLook flagship live marketplace), Engineering Capabilities (verified stack and practices), Product & Engineering Evidence, Contact (`hello@gesmio.com`), and Footer.
+- **Product routes:** `/products` and `/products/havlook` inherit the corporate navigation, footer, and light theme inside `src/app/(marketing)/products/`.
+- **Legacy redirect:** `src/app/products/nextcart/page.tsx` preserves a redirect to `/products/havlook`.
+- **Brand assets:** Official primary SVG logo is stored unmodified at `public/brand/gesmio-logo-primary.svg`, with derived symbol icon (`src/app/icon.svg`), Apple touch icon (`src/app/apple-icon.png`), and Open Graph card (`public/brand/gesmio-og-image.png`).
+- **Legacy static reference:** `index.html`, `style.css` and `main.js` are retained at the repo root until separately approved for deletion. They are excluded from the Next.js runtime.
+- **CI:** A GitHub Actions workflow validates TypeScript, ESLint and the production build on pull requests and pushes to `main`.
 
 ## Tech Stack
 
 - **Framework:** Next.js App Router
 - **UI:** React
-- **Language:** TypeScript (strict mode)
+- **Language:** TypeScript (strict mode, `typedRoutes`)
 - **Runtime and tooling:** Node.js and npm
-- **Styling:** CSS Modules, global CSS and CSS custom properties/design tokens
+- **Styling:** CSS Modules, global CSS and scoped CSS custom properties/design tokens
 
 ## Scripts
 
@@ -30,10 +30,9 @@ npm run lint       # Run ESLint
 npm run typecheck  # Run strict TypeScript validation
 ```
 
-
 ## HRMS frontend foundation
 
-The protected HRMS area is being added alongside the existing public corporate website. The public homepage remains at `/`; HRMS sign-in is at `/hrms/login`.
+The protected HRMS area is isolated inside `.hrms-root` (`src/app/hrms/`) and retains its dark enterprise workspace tokens independently of the public corporate site. The public homepage remains at `/`; HRMS sign-in is at `/hrms/login`.
 
 Configure the server-only API origin in the local environment:
 

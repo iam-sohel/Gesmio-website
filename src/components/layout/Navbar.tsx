@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Container } from "@/components/ui/Container";
 import { NAV_ITEMS } from "@/data/homepage";
@@ -7,58 +9,47 @@ import type { SectionId } from "@/types/homepage";
 import styles from "./Navbar.module.css";
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
+
   const headerRef = useRef<HTMLElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const mobileDrawerRef = useRef<HTMLElement | null>(null);
   const primaryNavigationRef = useRef<HTMLElement | null>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null);
-  const lastScrollYRef = useRef(0);
 
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [activeSection, setActiveSection] = useState<SectionId | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     let ticking = false;
 
-    const updateNavbarState = (currentScroll: number) => {
-      setScrolled(currentScroll > 30);
-
-      if (
-        !mobileMenuOpen &&
-        currentScroll > lastScrollYRef.current &&
-        currentScroll > 150
-      ) {
-        setHidden(true);
-      } else {
-        setHidden(false);
-      }
-
-      lastScrollYRef.current = currentScroll;
+    const updateScrollState = () => {
+      setScrolled(window.scrollY > 12);
     };
 
     const handleScroll = () => {
-      const currentScroll = window.scrollY;
       if (ticking) {
         return;
       }
       ticking = true;
       requestAnimationFrame(() => {
-        updateNavbarState(currentScroll);
+        updateScrollState();
         ticking = false;
       });
     };
 
-    updateNavbarState(window.scrollY);
+    updateScrollState();
     window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [mobileMenuOpen]);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
+    if (!isHomePage) {
+      return;
+    }
+
     const sections = document.querySelectorAll<HTMLElement>("section[id]");
     if (!sections.length || !("IntersectionObserver" in window)) {
       return;
@@ -83,11 +74,8 @@ export function Navbar() {
     );
 
     sections.forEach((section) => observer.observe(section));
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
+    return () => observer.disconnect();
+  }, [isHomePage]);
 
   useEffect(() => {
     if (!mobileMenuOpen) {
@@ -117,9 +105,10 @@ export function Navbar() {
         return;
       }
 
-      const focusableItems = mobileDrawerRef.current.querySelectorAll<HTMLElement>(
-        'a[href]:not([tabindex="-1"]), button:not([disabled])'
-      );
+      const focusableItems =
+        mobileDrawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href]:not([tabindex="-1"]), button:not([disabled])'
+        );
       const firstItem = focusableItems.item(0);
       const lastItem = focusableItems.item(focusableItems.length - 1);
 
@@ -136,7 +125,7 @@ export function Navbar() {
       }
     };
 
-    const mediaQuery = window.matchMedia("(min-width: 801px)");
+    const mediaQuery = window.matchMedia("(min-width: 861px)");
     const handleResize = (event: MediaQueryListEvent) => {
       if (event.matches) {
         setMobileMenuOpen(false);
@@ -155,43 +144,49 @@ export function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  const handleAnchorClick = (
+  const handleSectionLinkClick = (
     event: MouseEvent<HTMLAnchorElement>,
-    href: `#${SectionId}`
+    href: `/#${SectionId}`
   ) => {
-    const target = document.querySelector(href);
+    setMobileMenuOpen(false);
+
+    if (!isHomePage) {
+      return;
+    }
+
+    const hash = href.slice(1);
+    const target = document.querySelector(hash);
     if (!target) {
       return;
     }
 
     event.preventDefault();
-
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     const navbarHeight = headerRef.current?.offsetHeight ?? 76;
     const targetPosition =
-      target.getBoundingClientRect().top + window.scrollY - navbarHeight - 20;
+      target.getBoundingClientRect().top + window.scrollY - navbarHeight - 12;
 
     window.scrollTo({
       top: Math.max(0, targetPosition),
       behavior: reducedMotion ? "auto" : "smooth",
     });
 
-    setMobileMenuOpen(false);
     if (mobileMenuOpen) {
       menuButtonRef.current?.focus();
     }
 
     if (typeof window.history.replaceState === "function") {
-      window.history.replaceState(null, "", href);
+      window.history.replaceState(null, "", hash);
     }
   };
+
+  const currentActiveSection = isHomePage ? activeSection : null;
 
   const navbarClasses = [
     styles.navbar,
     scrolled ? styles.scrolled : "",
-    hidden ? styles.hidden : "",
     mobileMenuOpen ? styles.menuOpen : "",
   ]
     .filter(Boolean)
@@ -199,39 +194,49 @@ export function Navbar() {
 
   return (
     <header ref={headerRef} className={navbarClasses}>
+      <div className={styles.brandRule} aria-hidden="true" />
       <Container className={styles.inner}>
-        <a
-          href="#home"
-          className={styles.logo}
-          onClick={(event) => handleAnchorClick(event, "#home")}
-        >
-          GESMIO
-        </a>
+        <Link href="/" className={styles.logoLink} aria-label="Gesmio home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/gesmio-logo-primary.svg"
+            alt="Gesmio"
+            width={194}
+            height={42}
+            className={styles.logoImage}
+          />
+        </Link>
 
-        <nav ref={primaryNavigationRef} className={styles.navigation} aria-label="Primary navigation">
+        <nav
+          ref={primaryNavigationRef}
+          className={styles.navigation}
+          aria-label="Primary navigation"
+        >
           {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.sectionId;
+            const isActive =
+              currentActiveSection === item.sectionId ||
+              (item.sectionId === "products" && pathname.startsWith("/products"));
             return (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className={isActive ? styles.active : undefined}
                 aria-current={isActive ? "location" : undefined}
-                onClick={(event) => handleAnchorClick(event, item.href)}
+                onClick={(event) => handleSectionLinkClick(event, item.href)}
               >
                 {item.label}
-              </a>
+              </Link>
             );
           })}
         </nav>
 
-        <a
-          href="#contact"
+        <Link
+          href="/#contact"
           className={styles.navButton}
-          onClick={(event) => handleAnchorClick(event, "#contact")}
+          onClick={(event) => handleSectionLinkClick(event, "/#contact")}
         >
-          Let&apos;s Talk
-        </a>
+          Contact Us
+        </Link>
 
         <button
           ref={menuButtonRef}
@@ -258,29 +263,31 @@ export function Navbar() {
         className={styles.mobileDrawer}
       >
         {NAV_ITEMS.map((item, index) => {
-          const isActive = activeSection === item.sectionId;
+          const isActive =
+            (isHomePage && activeSection === item.sectionId) ||
+            (item.sectionId === "products" && pathname.startsWith("/products"));
           return (
-            <a
+            <Link
               key={item.href}
               ref={index === 0 ? firstMobileLinkRef : undefined}
               href={item.href}
               tabIndex={mobileMenuOpen ? undefined : -1}
               className={`${styles.mobileLink} ${isActive ? styles.active : ""}`}
               aria-current={isActive ? "location" : undefined}
-              onClick={(event) => handleAnchorClick(event, item.href)}
+              onClick={(event) => handleSectionLinkClick(event, item.href)}
             >
               {item.label}
-            </a>
+            </Link>
           );
         })}
-        <a
-          href="#contact"
+        <Link
+          href="/#contact"
           tabIndex={mobileMenuOpen ? undefined : -1}
           className={styles.mobileCta}
-          onClick={(event) => handleAnchorClick(event, "#contact")}
+          onClick={(event) => handleSectionLinkClick(event, "/#contact")}
         >
-          Let&apos;s Talk
-        </a>
+          Contact Us
+        </Link>
       </nav>
     </header>
   );

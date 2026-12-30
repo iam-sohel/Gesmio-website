@@ -4,29 +4,33 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { CONTACT_CONTENT } from "@/data/homepage";
-import surfaces from "@/styles/surfaces.module.css";
 import styles from "./ContactSection.module.css";
 
 export function ContactSection() {
   return (
-    <Section id="contact" ariaLabelledBy="contact-heading">
+    <Section
+      id="contact"
+      ariaLabelledBy="contact-heading"
+      className={styles.section}
+    >
       <Container>
         <Reveal>
-          <div className={`${surfaces.featurePanel} ${styles.contactPanel}`}>
+          <div className={styles.panel}>
             <div>
               <Eyebrow>{CONTACT_CONTENT.eyebrow}</Eyebrow>
-              <h2 id="contact-heading" className={surfaces.panelHeading}>
-                {CONTACT_CONTENT.headingLine1}
-                <br />
-                {CONTACT_CONTENT.headingLine2}
+              <h2 id="contact-heading" className={styles.heading}>
+                {CONTACT_CONTENT.title}
               </h2>
-            </div>
-
-            <div>
               <p className={styles.description}>
                 {CONTACT_CONTENT.description}
               </p>
+            </div>
 
+            <div className={styles.emailBlock}>
+              <span className={styles.emailLabel}>Direct Email</span>
+              <a href={CONTACT_CONTENT.emailHref} className={styles.emailValue}>
+                {CONTACT_CONTENT.email}
+              </a>
               <div className={styles.actions}>
                 <Button
                   href={CONTACT_CONTENT.emailHref}
@@ -34,6 +38,7 @@ export function ContactSection() {
                   responsiveFullWidth
                 >
                   {CONTACT_CONTENT.ctaLabel}
+                  <span aria-hidden="true">→</span>
                 </Button>
               </div>
             </div>

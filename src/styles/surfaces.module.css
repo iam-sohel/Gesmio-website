@@ -1,116 +1,62 @@
 .cardSurface {
   position: relative;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.043),
-      rgba(255, 255, 255, 0.012) 60%
-    ),
-    rgba(15, 18, 24, 0.88);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.035),
-    var(--shadow-1);
+  border: 1px solid var(--corp-border);
+  border-radius: var(--corp-radius-md);
+  background: var(--corp-surface);
+  box-shadow: var(--corp-shadow-xs);
   transition:
-    transform 0.42s var(--ease),
-    border-color 0.35s ease,
-    box-shadow 0.42s ease;
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
 }
 
 .cardSurface:hover {
-  transform: translateY(-7px);
-  border-color: rgba(128, 101, 255, 0.25);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.055),
-    0 28px 65px rgba(0, 0, 0, 0.34);
+  border-color: var(--corp-border-strong);
+  box-shadow: var(--corp-shadow-sm);
 }
 
 .featurePanel {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  padding: 70px;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-1);
-  transition:
-    transform 0.42s var(--ease),
-    border-color 0.35s ease,
-    box-shadow 0.42s ease;
-}
-
-.featurePanel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(
-    120deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.035) 45%,
-    transparent 55%
-  );
-  transform: translateX(-120%);
-  transition: transform 0.9s var(--ease);
-}
-
-.featurePanel:hover {
-  border-color: rgba(128, 101, 255, 0.25);
-  box-shadow: var(--shadow-2);
-}
-
-.featurePanel:hover::after {
-  transform: translateX(120%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  padding: clamp(32px, 5vw, 56px);
+  border: 1px solid var(--corp-border);
+  border-radius: var(--corp-radius-lg);
+  background: var(--corp-surface);
+  box-shadow: var(--corp-shadow-xs);
 }
 
 .panelHeading {
-  margin-top: 14px;
-  font-size: clamp(36px, 4vw, 52px);
-  line-height: 1.02;
-  font-weight: 650;
-  letter-spacing: -0.045em;
+  margin-top: 12px;
+  color: var(--corp-ink);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .pillTag {
-  padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.025);
-  color: #9ba2af;
-  font-size: 11px;
-  transition:
-    color 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.3s var(--ease);
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border: 1px solid var(--corp-border);
+  border-radius: var(--corp-radius-xs);
+  background: var(--corp-bg-subtle);
+  color: var(--corp-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
-.pillTag:hover {
-  color: var(--white);
-  background: rgba(128, 101, 255, 0.09);
-  border-color: rgba(128, 101, 255, 0.25);
-  transform: translateY(-2px);
-}
-
-@media (max-width: 1000px) {
-  .featurePanel {
-    gap: 50px;
-  }
-}
-
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .featurePanel {
     grid-template-columns: 1fr;
-    padding: 30px;
-    border-radius: 24px;
+    gap: 32px;
   }
 }
 
 @media (max-width: 520px) {
   .featurePanel {
-    padding: 25px;
+    padding: 24px;
   }
 }

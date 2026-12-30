@@ -166,6 +166,22 @@ p {
   line-height: var(--line-height-body);
 }
 
+/* Marketing light-mode isolation: leaves /hrms dark theme completely untouched. */
+html:has(.corporate-root) {
+  background: #ffffff;
+  color-scheme: light;
+}
+
+body:has(.corporate-root) {
+  background: #ffffff;
+  color: #1e293b;
+}
+
+body:has(.corporate-root)::before,
+body:has(.corporate-root)::after {
+  display: none;
+}
+
 /* =========================================================
    REDUCED MOTION
    ========================================================= */

@@ -1,0 +1,116 @@
+/* =========================================================
+   GESMIO — CORPORATE LIGHT ENTERPRISE DESIGN TOKENS
+   Scoped strictly to .corporate-root inside (marketing) routes
+   so the dark /hrms workspace remains completely isolated.
+   Anchored directly to the approved Gesmio logo SVG palette.
+   ========================================================= */
+
+.corporate-root {
+  /* Corporate palette */
+  --corp-bg: #ffffff;
+  --corp-bg-subtle: #f8fafc;
+  --corp-bg-tint: #f1f5f9;
+  --corp-surface: #ffffff;
+  --corp-surface-subtle: #f8fafc;
+  --corp-surface-muted: #f1f5f9;
+
+  /* Ink & readable typography (WCAG AA/AAA verified on white) */
+  --corp-ink: #06070a;
+  --corp-text: #1e293b;
+  --corp-text-muted: #475569;
+  --corp-text-subtle: #64748b;
+
+  /* Architectural borders */
+  --corp-border: #e2e8f0;
+  --corp-border-strong: #cbd5e1;
+  --corp-border-subtle: #edf2f7;
+
+  /* Accents derived from approved prism logo (contrast-safe on light) */
+  --corp-accent: #4f32d0;
+  --corp-accent-hover: #3f26b3;
+  --corp-accent-cobalt: #2d5be3;
+  --corp-accent-teal: #0f766e;
+  --corp-accent-soft: #f5f3ff;
+  --corp-accent-border: #ddd6fe;
+  --corp-status-bg: #ecfdf5;
+  --corp-status-border: #a7f3d0;
+  --corp-status-text: #065f46;
+
+  --corp-brand-rule: linear-gradient(90deg, #6547e8 0%, #2d5be3 52%, #19b5a1 100%);
+
+  /* Restrained enterprise geometry & elevation */
+  --corp-radius-xs: 4px;
+  --corp-radius-sm: 6px;
+  --corp-radius-md: 8px;
+  --corp-radius-lg: 12px;
+  --corp-shadow-xs: 0 1px 2px rgba(6, 7, 10, 0.04);
+  --corp-shadow-sm: 0 4px 14px rgba(6, 7, 10, 0.06);
+  --corp-shadow-md: 0 12px 32px rgba(6, 7, 10, 0.08);
+
+  /* Scoped remapping of shared base variables inside (marketing) */
+  --bg: var(--corp-bg);
+  --bg-soft: var(--corp-bg-subtle);
+  --surface: var(--corp-surface);
+  --surface-2: var(--corp-surface-subtle);
+  --surface-3: var(--corp-surface-muted);
+  --surface-raised: var(--corp-surface);
+  --text: var(--corp-ink);
+  --text-soft: var(--corp-text);
+  --muted: var(--corp-text-muted);
+  --muted-2: var(--corp-text-subtle);
+  --border: var(--corp-border);
+  --border-subtle: var(--corp-border-subtle);
+  --border-strong: var(--corp-border-strong);
+  --purple: var(--corp-accent);
+  --purple-bright: var(--corp-accent-cobalt);
+  --mint: var(--corp-accent-teal);
+  --radius-sm: var(--corp-radius-sm);
+  --radius-md: var(--corp-radius-md);
+  --radius-lg: var(--corp-radius-lg);
+  --shadow-1: var(--corp-shadow-xs);
+  --shadow-2: var(--corp-shadow-sm);
+  --shadow-3: var(--corp-shadow-md);
+  --focus-ring: 2px solid var(--corp-accent);
+  --focus-ring-offset: 3px;
+
+  /* Base layout canvas */
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--corp-bg);
+  color: var(--corp-text);
+  color-scheme: light;
+}
+
+.corporate-root ::selection {
+  color: var(--corp-ink);
+  background: rgba(79, 50, 208, 0.16);
+}
+
+.corporate-root h1,
+.corporate-root h2,
+.corporate-root h3,
+.corporate-root h4,
+.corporate-root h5,
+.corporate-root h6 {
+  color: var(--corp-ink);
+}
+
+.corporate-root h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.corporate-root h2 {
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+}
+
+.corporate-root h3,
+.corporate-root h4 {
+  letter-spacing: -0.018em;
+  line-height: 1.25;
+}
+
+.corporate-root p {
+  color: var(--corp-text-muted);
+}

@@ -1,62 +1,92 @@
-.contactPanel {
-  isolation: isolate;
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.75fr);
-  align-items: end;
-  gap: clamp(32px, 6vw, 84px);
-  padding: clamp(30px, 5.5vw, 72px);
-  background:
-    radial-gradient(circle at 84% 14%, rgba(128, 101, 255, 0.17), transparent 38%),
-    radial-gradient(circle at 12% 100%, rgba(39, 216, 193, 0.07), transparent 36%),
-    linear-gradient(135deg, #171222, #0e1418);
+.section {
+  background: var(--corp-bg);
 }
 
-.contactPanel::before {
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 56px);
+  border: 1px solid var(--corp-border);
+  border-radius: var(--corp-radius-lg);
+  background: var(--corp-bg-subtle);
+}
+
+.panel::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  top: -28%;
-  right: -8%;
-  width: min(38vw, 420px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(154, 134, 255, 0.13);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 34px rgba(154, 134, 255, 0.025),
-    0 0 0 68px rgba(39, 216, 193, 0.018);
-  pointer-events: none;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--corp-brand-rule);
+}
+
+.heading {
+  margin-top: 12px;
+  color: var(--corp-ink);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
 }
 
 .description {
-  max-width: 480px;
-  color: var(--muted);
-  font-size: clamp(15px, 1.25vw, 17px);
-  line-height: 1.78;
+  max-width: 56ch;
+  margin-top: 14px;
+  color: var(--corp-text-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.emailBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--corp-border);
+  border-radius: var(--corp-radius-md);
+  background: #ffffff;
+}
+
+.emailLabel {
+  color: var(--corp-text-subtle);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.emailValue {
+  color: var(--corp-ink);
+  font-size: clamp(1.1rem, 1.9vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.emailValue:hover {
+  color: var(--corp-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .actions {
-  margin-top: clamp(22px, 3vw, 32px);
+  margin-top: 14px;
 }
 
-@media (max-width: 800px) {
-  .contactPanel {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 24px;
-  }
-
-  .contactPanel::before {
-    top: -12%;
-    right: -30%;
-    width: 360px;
+@media (max-width: 860px) {
+  .panel {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
 
 @media (max-width: 520px) {
-  .contactPanel {
-    gap: 18px;
-  }
-
-  .description {
-    font-size: 15px;
+  .panel {
+    padding: 24px;
   }
 }

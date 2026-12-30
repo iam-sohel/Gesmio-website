@@ -1,92 +1,237 @@
 import type {
-  FooterColumn, NavItem, ServiceItem, StatItem, TechnologyItem, UpcomingProductItem,
+  CapabilityItem,
+  EvidenceItem,
+  FooterColumn,
+  NavItem,
+  PrincipleItem,
 } from "@/types/homepage";
 
+export const CONTACT_EMAIL = "hello@gesmio.com" as const;
+export const CONTACT_MAILTO = "mailto:hello@gesmio.com" as const;
+export const HAVLOOK_URL = "https://havlook.com/" as const;
+
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: "About", href: "#about", sectionId: "about" },
-  { label: "Products", href: "#products", sectionId: "products" },
-  { label: "Technology", href: "#technology", sectionId: "technology" },
-  { label: "Gesmio Labs", href: "#labs", sectionId: "labs" },
-  { label: "Contact", href: "#contact", sectionId: "contact" },
+  { label: "About", href: "/#about", sectionId: "about" },
+  { label: "Products", href: "/#products", sectionId: "products" },
+  { label: "Capabilities", href: "/#capabilities", sectionId: "capabilities" },
+  { label: "Evidence", href: "/#evidence", sectionId: "evidence" },
+  { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: "SOFTWARE · PRODUCTS · INNOVATION",
-  headingLine1: "We build software",
-  headingLine2: "for what's next.",
-  description: "Gesmio is a software product company building modern digital experiences, platforms and products for the world ahead.",
-  primaryCta: { label: "Explore Products →", href: "#products" as const },
-  secondaryCta: { label: "Discover Gesmio", href: "#about" as const },
-  meta: ["01 — SOFTWARE PRODUCTS", "01 — HAVLOOK", "2026 →"],
+  eyebrow: "Software & Digital Products",
+  heading: "Software products built with engineering discipline.",
+  description:
+    "Gesmio designs, builds, and operates digital products—anchored by our live online shopping marketplace, HavLook, and structured full-stack engineering.",
+  primaryCta: { label: "Explore HavLook", href: "/#products" as const },
+  secondaryCta: { label: "Contact Gesmio", href: "/#contact" as const },
+  summaryTitle: "At a Glance",
+  summaryRows: [
+    { label: "Flagship Product", value: "HavLook — Live Marketplace" },
+    { label: "Core Focus", value: "Digital Products & Web Platforms" },
+    { label: "Primary Stack", value: "Next.js · TypeScript · Java · PostgreSQL" },
+    { label: "Direct Enquiries", value: CONTACT_EMAIL },
+  ],
 } as const;
 
-export const SERVICES: readonly ServiceItem[] = [
-  { number: "01 / PRODUCT", title: "Product Engineering", description: "Scalable software built around real user needs." },
-  { number: "02 / DESIGN", title: "Modern Experiences", description: "Interfaces that feel simple, clear and intentional." },
-  { number: "03 / INNOVATION", title: "Future Thinking", description: "Exploring AI, cloud and emerging technologies." },
+export const ABOUT_CONTENT = {
+  eyebrow: "About Gesmio",
+  title: "Focused on practical software, built to last.",
+  description:
+    "Gesmio is a software product company centered on clear design, disciplined engineering, and real utility. Rather than chasing abstract trends, we concentrate on building and operating functional digital products.",
+} as const;
+
+export const PRINCIPLES: readonly PrincipleItem[] = [
+  {
+    index: "01",
+    title: "Purpose-Built Products",
+    description:
+      "We shape software around concrete user workflows and everyday needs, releasing products when they are ready to serve real audiences.",
+  },
+  {
+    index: "02",
+    title: "Structured Engineering",
+    description:
+      "Strict static typing, explicit service boundaries, and maintainable codebases guide how we design web applications and backend systems.",
+  },
+  {
+    index: "03",
+    title: "Clarity in Execution",
+    description:
+      "From product interfaces to system architecture, we prioritize straightforward communication, accessible navigation, and thoughtful simplicity.",
+  },
 ];
+
+export const HAVLOOK_CATEGORIES = [
+  "Mobiles",
+  "Fashion",
+  "Electronics",
+  "Appliances",
+  "Home & Kitchen",
+  "Beauty",
+  "Grocery",
+  "Books",
+  "Sports",
+  "Furniture",
+  "Toys",
+  "Automotive",
+] as const;
 
 export const FEATURED_PRODUCT = {
-  label: "PRODUCT 01 · LIVE",
+  eyebrow: "Flagship Product · Live",
   name: "HavLook",
-  status: "LIVE MARKETPLACE",
-  description: "An online shopping marketplace bringing electronics, fashion, home and kitchen, beauty, books and more into one place.",
-  tags: ["E-Commerce", "Online Marketplace", "Live Product"],
-  ctaLabel: "Visit HavLook →",
+  status: "Live Online Marketplace",
+  description:
+    "HavLook is Gesmio's publicly accessible multi-category online shopping marketplace, bringing everyday consumer categories, product discovery, search, cart, and wishlist journeys into a single web platform.",
+  primaryCta: { label: "Visit HavLook", href: HAVLOOK_URL },
+  secondaryCta: { label: "Product Overview", href: "/products/havlook" as const },
+  profileLabel: "Verified Marketplace Profile",
+  profileDomain: "havlook.com",
+  profileHighlights: [
+    "Publicly accessible web storefront",
+    "Product search & category browsing",
+    "Cart, wishlist & account flows",
+  ],
 } as const;
 
-export const UPCOMING_HEADER = {
-  eyebrow: "WHAT'S NEXT", title: "More is coming.", ctaLabel: "Explore What's Next →",
+export const CAPABILITIES_CONTENT = {
+  eyebrow: "Engineering Capabilities",
+  title: "Grounded in verified tools and disciplined practices.",
+  description:
+    "Our engineering capabilities reflect the technologies and verification workflows actively used across our product and platform codebases.",
 } as const;
 
-export const UPCOMING_PRODUCTS: readonly UpcomingProductItem[] = [
-  { label: "PRODUCT 02", title: "Coming Soon.", description: "A new digital product is taking shape." },
-  { label: "PRODUCT 03", title: "In Exploration.", description: "Ideas are being tested, designed and engineered." },
-  { label: "PRODUCT 04", title: "Classified.", description: "Some things are better revealed when they're ready." },
+export const CAPABILITIES: readonly CapabilityItem[] = [
+  {
+    index: "01",
+    category: "Frontend Engineering",
+    title: "Modern Web Applications",
+    description:
+      "Structured multi-route web applications built with modular styling, reusable primitives, and keyboard-accessible navigation.",
+    items: [
+      "Next.js App Router",
+      "React",
+      "TypeScript (strict mode)",
+      "CSS Modules & Design Tokens",
+    ],
+  },
+  {
+    index: "02",
+    category: "Backend & Data",
+    title: "API & Relational Data Systems",
+    description:
+      "Service-oriented backend engineering focused on typed HTTP APIs, input validation, standardized error responses, and relational modeling.",
+    items: ["Java 21", "Spring Boot", "REST APIs", "PostgreSQL"],
+  },
+  {
+    index: "03",
+    category: "Architecture",
+    title: "Session & API Boundaries",
+    description:
+      "Clear separation between browser interfaces and backend origins through server-side proxy routes and cookie-based session handling.",
+    items: [
+      "Server-Side BFF Proxying",
+      "HttpOnly Cookie Sessions",
+      "Node.js Runtime & Tooling",
+      "Route-Group Isolation",
+    ],
+  },
+  {
+    index: "04",
+    category: "Quality Discipline",
+    title: "Automated Checks & Verification",
+    description:
+      "Pull requests and branch updates are validated with repeatable static checks, builds, and targeted authorization unit tests.",
+    items: [
+      "Strict Type Checking",
+      "ESLint Validation",
+      "GitHub Actions CI",
+      "Isolated Authorization Tests",
+    ],
+  },
 ];
 
-export const TECHNOLOGIES: readonly TechnologyItem[] = [
-  { category: "FRONTEND", name: "Next.js", stack: "React · TypeScript · CSS Modules" },
-  { category: "BACKEND", name: "Java", stack: "Spring Boot · REST APIs" },
-  { category: "RUNTIME", name: "Node.js", stack: "Build Runtime · Tooling · Services" },
-  { category: "DATABASE", name: "Data", stack: "PostgreSQL · MySQL" },
-  { category: "INFRASTRUCTURE", name: "Cloud", stack: "Deployment · Containers · Scaling" },
-  { category: "DEVELOPMENT", name: "Git", stack: "GitHub · Collaboration · CI/CD" },
-];
-
-export const LABS_CONTENT = {
-  eyebrow: "GESMIO LABS", headingLine1: "Exploring", headingLine2: "what's next.",
-  description: "Gesmio Labs is where we explore emerging technologies, experimental ideas and potential products before they become part of the Gesmio ecosystem.",
-  tags: ["Artificial Intelligence", "Automation", "Cloud", "Developer Tools", "Data", "Web Platforms"],
+export const EVIDENCE_CONTENT = {
+  eyebrow: "Product & Engineering Evidence",
+  title: "Real products and verifiable engineering work.",
+  description:
+    "We present the software we actually build and maintain—without fabricated client logos, testimonials, or unverified metrics.",
 } as const;
 
-export const STATS: readonly StatItem[] = [
-  { value: "01", label: "Featured Product" },
-  { value: "∞", label: "Ideas to Explore" },
-  { value: "01", label: "Long-Term Vision" },
-  { value: "2026", label: "Gesmio Begins" },
+export const EVIDENCE_ITEMS: readonly EvidenceItem[] = [
+  {
+    index: "01",
+    category: "Live Product",
+    title: "HavLook Online Marketplace",
+    status: "Live",
+    description:
+      "Public multi-category shopping marketplace operating at havlook.com with browsing across twelve consumer categories, product detail views, search, cart, wishlist, and customer account workflows.",
+    details: [
+      "12 live shopping categories",
+      "Responsive desktop & mobile web storefront",
+      "Publicly reachable at havlook.com",
+    ],
+    linkLabel: "Read product overview",
+    href: "/products/havlook",
+  },
+  {
+    index: "02",
+    category: "Internal Platform",
+    title: "Workforce Operations Platform (HRMS)",
+    status: "Active Engineering",
+    description:
+      "Internal employee operations workspace engineered with a Next.js App Router backend-for-frontend layer, reusable accessible UI primitives, and a Java / Spring Boot / PostgreSQL service backed by automated authorization tests.",
+    details: [
+      "Modular multi-screen employee workspace",
+      "Server-side API proxy & cookie session boundary",
+      "Isolated CI authorization test suite",
+    ],
+  },
+  {
+    index: "03",
+    category: "Web Architecture",
+    title: "Gesmio Corporate Web Platform",
+    status: "Live Codebase",
+    description:
+      "Transitioned from static HTML/CSS/JavaScript into a strictly typed Next.js App Router codebase featuring route-group theme isolation, reduced-motion accessibility support, and automated CI build validation.",
+    details: [
+      "Strict TypeScript & typed routing",
+      "Isolated design token architecture",
+      "Automated typecheck, lint & build checks",
+    ],
+  },
 ];
 
 export const CONTACT_CONTENT = {
-  eyebrow: "GET IN TOUCH", headingLine1: "Have an idea", headingLine2: "worth building?",
-  description: "Whether you're interested in our products, partnerships or simply want to talk technology, we'd love to hear from you.",
-  ctaLabel: "Start a Conversation →", emailHref: "mailto:hello@gesmio.com" as const,
+  eyebrow: "Contact",
+  title: "Business & product enquiries.",
+  description:
+    "For enquiries about HavLook, potential partnerships, or general business communication with Gesmio, please reach out directly by email.",
+  ctaLabel: `Email ${CONTACT_EMAIL}`,
+  email: CONTACT_EMAIL,
+  emailHref: CONTACT_MAILTO,
 } as const;
 
 export const FOOTER_COLUMNS: readonly FooterColumn[] = [
-  { heading: "PRODUCTS", links: [
-    { label: "HavLook", href: "/products/havlook" },
-    { label: "Shop HavLook", href: "https://havlook.com/" },
-    { label: "Upcoming Products", href: "/products" },
-  ]},
-  { heading: "COMPANY", links: [
-    { label: "About", href: "#about" },
-    { label: "Technology", href: "#technology" },
-    { label: "Gesmio Labs", href: "#labs" },
-  ]},
-  { heading: "CONNECT", links: [
-    { label: "Contact", href: "#contact" },
-    { label: "GitHub", href: "https://github.com/iam-sohel" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/shaik-sohel-43929234a/" },
-  ]},
+  {
+    heading: "Company",
+    links: [
+      { label: "About", href: "/#about" },
+      { label: "Capabilities", href: "/#capabilities" },
+      { label: "Evidence", href: "/#evidence" },
+      { label: "Contact", href: "/#contact" },
+    ],
+  },
+  {
+    heading: "Products",
+    links: [
+      { label: "HavLook Overview", href: "/products/havlook" },
+      { label: "Visit HavLook", href: HAVLOOK_URL },
+      { label: "All Products", href: "/products" },
+    ],
+  },
+  {
+    heading: "Direct Contact",
+    links: [{ label: CONTACT_EMAIL, href: CONTACT_MAILTO }],
+  },
 ];

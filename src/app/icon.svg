@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 7 116 116" width="116" height="116" role="img" aria-label="Gesmio">
+  <defs>
+    <linearGradient id="g-facet-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9A82FF" />
+      <stop offset="100%" stop-color="#7B5EFF" />
+    </linearGradient>
+    <linearGradient id="g-facet-2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8065FF" />
+      <stop offset="100%" stop-color="#6547E8" />
+    </linearGradient>
+    <linearGradient id="g-facet-3" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#6F50FF" />
+      <stop offset="100%" stop-color="#4F32D0" />
+    </linearGradient>
+    <linearGradient id="g-facet-4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F32D0" />
+      <stop offset="100%" stop-color="#2D5BE3" />
+    </linearGradient>
+    <linearGradient id="g-facet-5" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#2D5BE3" />
+      <stop offset="100%" stop-color="#229DCE" />
+    </linearGradient>
+    <linearGradient id="g-facet-6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22B8C6" />
+      <stop offset="100%" stop-color="#27D8C1" />
+    </linearGradient>
+    <linearGradient id="g-facet-7" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#27D8C1" />
+      <stop offset="100%" stop-color="#19B5A1" />
+    </linearGradient>
+    <linearGradient id="g-facet-8" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#19B5A1" />
+      <stop offset="100%" stop-color="#2BE8CE" />
+    </linearGradient>
+    <linearGradient id="g-facet-9" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#21CEB8" />
+      <stop offset="100%" stop-color="#149A89" />
+    </linearGradient>
+  </defs>
+
+  <g id="gesmio-symbol" transform="translate(18, 5)">
+    <path d="M 60 14 L 18 38 L 32 46 L 60 30 Z" fill="url(#g-facet-1)" />
+    <path d="M 60 14 L 84 28 L 98 36 L 84 44 L 60 30 Z" fill="url(#g-facet-2)" />
+    <path d="M 18 38 L 18 60 L 32 60 L 32 46 Z" fill="url(#g-facet-3)" />
+    <path d="M 18 60 L 18 82 L 32 74 L 32 60 Z" fill="url(#g-facet-4)" />
+    <path d="M 18 82 L 60 106 L 60 90 L 32 74 Z" fill="url(#g-facet-5)" />
+    <path d="M 60 106 L 102 82 L 88 74 L 60 90 Z" fill="url(#g-facet-6)" />
+    <path d="M 102 82 L 102 60 L 88 60 L 88 74 Z" fill="url(#g-facet-7)" />
+    <path d="M 102 60 L 54 60 L 54 46 L 88 46 L 88 60 Z" fill="url(#g-facet-8)" />
+    <path d="M 54 60 L 54 74 L 68 74 L 68 60 Z" fill="url(#g-facet-9)" />
+  </g>
+</svg>

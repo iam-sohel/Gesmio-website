@@ -2,30 +2,34 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { SERVICES } from "@/data/homepage";
+import { ABOUT_CONTENT, PRINCIPLES } from "@/data/homepage";
 import surfaces from "@/styles/surfaces.module.css";
 import styles from "./AboutSection.module.css";
 
 export function AboutSection() {
   return (
-    <Section id="about" ariaLabelledBy="about-heading">
+    <Section
+      id="about"
+      ariaLabelledBy="about-heading"
+      className={styles.section}
+    >
       <Container>
         <SectionHeader
-          eyebrow="What We Build"
-          title="Ideas into products."
+          eyebrow={ABOUT_CONTENT.eyebrow}
+          title={ABOUT_CONTENT.title}
           titleId="about-heading"
-          description="We combine product thinking, engineering and design to turn ambitious ideas into useful software."
+          description={ABOUT_CONTENT.description}
         />
 
-        <div className={styles.serviceGrid}>
-          {SERVICES.map((service) => (
-            <Reveal key={service.number}>
+        <div className={styles.principleGrid}>
+          {PRINCIPLES.map((principle) => (
+            <Reveal key={principle.index}>
               <article
-                className={`${surfaces.cardSurface} ${styles.serviceCard}`}
+                className={`${surfaces.cardSurface} ${styles.principleCard}`}
               >
-                <div className={styles.cardNumber}>{service.number}</div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
+                <span className={styles.index}>{principle.index}</span>
+                <h3>{principle.title}</h3>
+                <p>{principle.description}</p>
               </article>
             </Reveal>
           ))}

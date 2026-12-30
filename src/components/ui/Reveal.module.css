@@ -1,9 +1,8 @@
+/* Progressive corporate visibility: content is always readable (never trapped at opacity: 0). */
 .reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s var(--ease-soft);
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform 0.45s var(--ease-soft);
 }
 
 .visible {
@@ -15,5 +14,6 @@
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 }

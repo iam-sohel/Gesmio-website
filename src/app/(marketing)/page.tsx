@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { EvidenceSection } from "@/components/sections/EvidenceSection";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { LabsSection } from "@/components/sections/LabsSection";
-import { PhilosophySection } from "@/components/sections/PhilosophySection";
 import { ProductsSection } from "@/components/sections/ProductsSection";
-import { TechnologySection } from "@/components/sections/TechnologySection";
-import { VisionSection } from "@/components/sections/VisionSection";
 
-export const metadata: Metadata = { title: { absolute: "Gesmio — Home" } };
+export const metadata: Metadata = {
+  title: {
+    absolute: "Gesmio — Software & Digital Products",
+  },
+};
 
 export default function HomePage() {
   return (
     <main id="main-content">
-      <HeroSection /><AboutSection /><ProductsSection /><TechnologySection />
-      <LabsSection /><PhilosophySection /><VisionSection /><ContactSection />
+      <HeroSection />
+      <AboutSection />
+      <ProductsSection />
+      <CapabilitiesSection />
+      <EvidenceSection />
+      <ContactSection />
     </main>
   );
 }

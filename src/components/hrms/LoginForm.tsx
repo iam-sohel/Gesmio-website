@@ -40,7 +40,7 @@ export function LoginForm() {
   return (
     <section className={styles.shell} aria-labelledby="login-title">
       <div className={styles.topbar}>
-        <Link className={styles.brand} href="/" aria-label="Gesmio home">
+        <Link className={styles.brand} href="/">
           <span>
             GESMIO<span className={styles.brandDot}>.</span>
           </span>

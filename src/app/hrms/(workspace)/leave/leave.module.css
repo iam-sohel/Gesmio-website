@@ -1,0 +1,93 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: var(--hrms-font-md);
+  font-weight: 600;
+  color: var(--hrms-text);
+}
+
+.sectionMeta {
+  font-size: var(--hrms-font-xs);
+  color: var(--hrms-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.cellPrimary {
+  color: var(--hrms-text);
+  font-weight: 500;
+}
+
+.cellCode {
+  display: block;
+  font-size: var(--hrms-font-2xs);
+  color: var(--hrms-text-subtle);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.availableValue {
+  color: var(--hrms-accent);
+  font-weight: 650;
+}
+
+.reasonCell {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--hrms-text-muted);
+}
+
+.drawerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dateRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.balanceHintBox {
+  padding: 10px 12px;
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--hrms-surface-subtle);
+  font-size: var(--hrms-font-xs);
+  color: var(--hrms-text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.balanceHintBox strong {
+  color: var(--hrms-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .dateRow {
+    grid-template-columns: 1fr;
+  }
+}

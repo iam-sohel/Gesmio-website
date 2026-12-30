@@ -1,0 +1,46 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.68);
+}
+
+.dialog {
+  width: min(100%, 440px);
+  border: 1px solid var(--hrms-border-strong);
+  border-radius: var(--hrms-radius-md);
+  background: var(--hrms-surface);
+  box-shadow: var(--hrms-shadow-overlay);
+}
+
+.header {
+  padding: 16px 20px 10px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--hrms-font-md);
+  font-weight: 650;
+  color: var(--hrms-text);
+}
+
+.body {
+  padding: 0 20px 18px;
+  font-size: var(--hrms-font-sm);
+  color: var(--hrms-text-muted);
+  line-height: 1.5;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--hrms-border);
+  background: var(--hrms-surface-subtle);
+}

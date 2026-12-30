@@ -1,0 +1,56 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  padding: 32px 24px;
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-md);
+  background: var(--hrms-surface);
+  text-align: center;
+}
+
+.compact {
+  min-height: 120px;
+  padding: 20px 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--hrms-font-base);
+  font-weight: 600;
+  color: var(--hrms-text);
+}
+
+.message {
+  margin: 0;
+  max-width: 48ch;
+  font-size: var(--hrms-font-sm);
+  color: var(--hrms-text-muted);
+}
+
+.action {
+  margin-top: 6px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--hrms-border-strong);
+  border-top-color: var(--hrms-accent);
+  border-radius: 50%;
+  animation: hrms-spin 700ms linear infinite;
+}
+
+@keyframes hrms-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorBorder {
+  border-color: var(--hrms-danger-border);
+  background: rgba(240, 133, 133, 0.04);
+}

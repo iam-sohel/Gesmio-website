@@ -1,0 +1,42 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--hrms-border-strong);
+  border-radius: var(--hrms-radius-sm);
+  color: var(--hrms-text-soft);
+  background: var(--hrms-surface);
+  font-size: var(--hrms-font-xs);
+  font-weight: 600;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background-color 140ms ease;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--hrms-danger-border);
+  color: var(--hrms-danger);
+  background: var(--hrms-danger-bg);
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.error {
+  margin: 0;
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  color: var(--hrms-danger);
+}

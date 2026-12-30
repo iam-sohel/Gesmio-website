@@ -1,0 +1,53 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--hrms-radius-xs);
+  font-size: var(--hrms-font-2xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.positive {
+  color: var(--hrms-accent);
+  background: var(--hrms-accent-bg);
+  border-color: var(--hrms-accent-border);
+}
+
+.info {
+  color: var(--hrms-info);
+  background: var(--hrms-info-bg);
+  border-color: var(--hrms-info-border);
+}
+
+.warn {
+  color: var(--hrms-warn);
+  background: var(--hrms-warn-bg);
+  border-color: var(--hrms-warn-border);
+}
+
+.danger {
+  color: var(--hrms-danger);
+  background: var(--hrms-danger-bg);
+  border-color: var(--hrms-danger-border);
+}
+
+.neutral {
+  color: var(--hrms-neutral);
+  background: var(--hrms-neutral-bg);
+  border-color: var(--hrms-neutral-border);
+}

@@ -1,0 +1,230 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 20px 24px;
+  background: var(--hrms-canvas);
+}
+
+.topbar {
+  width: min(100%, 420px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--hrms-text);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.brandDot {
+  color: var(--hrms-accent);
+}
+
+.brandTag {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hrms-text-subtle);
+  padding: 2px 5px;
+  border: 1px solid var(--hrms-border-strong);
+  border-radius: var(--hrms-radius-xs);
+}
+
+.backLink {
+  font-size: var(--hrms-font-xs);
+  color: var(--hrms-text-muted);
+}
+
+.backLink:hover {
+  color: var(--hrms-text);
+}
+
+.panel {
+  width: min(100%, 420px);
+  margin: 24px 0;
+  padding: 32px 28px;
+  border: 1px solid var(--hrms-border-strong);
+  border-radius: var(--hrms-radius-md);
+  background: var(--hrms-surface);
+}
+
+.header {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hrms-border);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: var(--hrms-font-2xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hrms-accent);
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: var(--hrms-font-xl);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--hrms-text);
+}
+
+.intro {
+  margin: 0;
+  font-size: var(--hrms-font-sm);
+  color: var(--hrms-text-muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.label {
+  font-size: var(--hrms-font-xs);
+  font-weight: 600;
+  color: var(--hrms-text-soft);
+}
+
+.input {
+  width: 100%;
+  height: var(--hrms-control-h-lg);
+  padding: 0 11px;
+  border: 1px solid var(--hrms-border-strong);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--hrms-input-bg);
+  color: var(--hrms-text);
+  font-size: var(--hrms-font-sm);
+  transition: border-color 140ms ease;
+}
+
+.input:focus {
+  border-color: var(--hrms-accent);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--hrms-text-subtle);
+}
+
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.passwordWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passwordInput {
+  padding-right: 60px;
+}
+
+.togglePassword {
+  position: absolute;
+  right: 8px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--hrms-radius-xs);
+  background: transparent;
+  color: var(--hrms-text-muted);
+  font-size: var(--hrms-font-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.togglePassword:hover:not(:disabled) {
+  color: var(--hrms-text);
+  background: var(--hrms-surface-hover);
+}
+
+.error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--hrms-danger-border);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--hrms-danger-bg);
+  color: var(--hrms-danger);
+  font-size: var(--hrms-font-xs);
+  line-height: 1.45;
+}
+
+.submitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: var(--hrms-control-h-lg);
+  margin-top: 4px;
+  padding: 0 16px;
+  border: 1px solid var(--hrms-accent);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--hrms-accent);
+  color: #06070a;
+  font-size: var(--hrms-font-sm);
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 140ms ease, opacity 140ms ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #3be3cd;
+  border-color: #3be3cd;
+}
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.footnote {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--hrms-border);
+  color: var(--hrms-text-subtle);
+  font-size: var(--hrms-font-xs);
+  line-height: 1.45;
+}
+
+.footer {
+  width: min(100%, 420px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--hrms-text-subtle);
+  font-size: var(--hrms-font-xs);
+}
+
+@media (max-width: 480px) {
+  .shell {
+    padding: 20px 14px 20px;
+  }
+
+  .panel {
+    padding: 24px 18px;
+  }
+}

@@ -1,0 +1,145 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--hrms-topbar-h);
+  padding: 0 24px;
+  border-bottom: 1px solid var(--hrms-border);
+  background: var(--hrms-surface);
+  flex-shrink: 0;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--hrms-border-strong);
+  border-radius: var(--hrms-radius-sm);
+  background: transparent;
+  color: var(--hrms-text-soft);
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  background: var(--hrms-surface-hover);
+  color: var(--hrms-text);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: var(--hrms-font-sm);
+}
+
+.section {
+  color: var(--hrms-text-subtle);
+  white-space: nowrap;
+}
+
+.sep {
+  color: var(--hrms-text-subtle);
+  opacity: 0.6;
+}
+
+.current {
+  color: var(--hrms-text);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.notifButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--hrms-border-strong);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--hrms-surface-subtle);
+  color: var(--hrms-text-soft);
+  font-size: var(--hrms-font-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.notifButton:hover {
+  background: var(--hrms-surface-hover);
+  color: var(--hrms-text);
+}
+
+.notifBadge {
+  color: var(--hrms-accent);
+}
+
+.userSummary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  height: 34px;
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--hrms-surface-subtle);
+  font-size: var(--hrms-font-xs);
+}
+
+.userCode {
+  color: var(--hrms-accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.userEmail {
+  color: var(--hrms-text-soft);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .section,
+  .sep {
+    display: none;
+  }
+
+  .userSummary {
+    display: none;
+  }
+}

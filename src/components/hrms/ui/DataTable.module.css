@@ -1,0 +1,98 @@
+.wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-md);
+  background: var(--hrms-surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--hrms-font-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.table thead {
+  background: var(--hrms-surface-subtle);
+}
+
+.table th {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--hrms-border-strong);
+  color: var(--hrms-text-subtle);
+  font-size: var(--hrms-font-2xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hrms-border-subtle);
+  color: var(--hrms-text-soft);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rowInteractive {
+  cursor: pointer;
+}
+
+.table tbody tr:hover td {
+  background: var(--hrms-surface-hover);
+}
+
+.rowSelected td {
+  background: var(--hrms-accent-bg);
+}
+
+.alignRight {
+  text-align: right !important;
+}
+
+.alignCenter {
+  text-align: center !important;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  color: var(--hrms-text);
+}
+
+.sortIndicator {
+  font-size: 0.625rem;
+  color: var(--hrms-accent);
+}
+
+.emptyCell {
+  padding: 28px 16px !important;
+  text-align: center;
+  color: var(--hrms-text-muted) !important;
+}
+
+.compact th {
+  padding: 8px 12px;
+}
+
+.compact td {
+  padding: 8px 12px;
+}

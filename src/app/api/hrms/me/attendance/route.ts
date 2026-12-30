@@ -5,7 +5,7 @@ const apiBase = () => process.env.GESMIO_API_BASE_URL?.trim().replace(/\/+$/, ""
 
 export async function GET(request: NextRequest) {
   const origin = request.headers.get("origin");
-  if (origin !== request.nextUrl.origin) {
+  if (origin && origin !== request.nextUrl.origin) {
     return NextResponse.json({ message: "Invalid request origin." }, { status: 403 });
   }
 

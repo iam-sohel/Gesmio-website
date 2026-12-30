@@ -1,0 +1,70 @@
+.banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--hrms-radius-sm);
+  font-size: var(--hrms-font-sm);
+  line-height: 1.45;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  color: currentColor;
+}
+
+.message {
+  color: currentColor;
+  opacity: 0.94;
+}
+
+.dismiss {
+  flex-shrink: 0;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid currentColor;
+  border-radius: var(--hrms-radius-xs);
+  background: transparent;
+  color: currentColor;
+  font-size: var(--hrms-font-xs);
+  font-weight: 600;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  opacity: 1;
+}
+
+.success {
+  color: var(--hrms-accent);
+  background: var(--hrms-accent-bg);
+  border-color: var(--hrms-accent-border);
+}
+
+.error {
+  color: var(--hrms-danger);
+  background: var(--hrms-danger-bg);
+  border-color: var(--hrms-danger-border);
+}
+
+.warning {
+  color: var(--hrms-warn);
+  background: var(--hrms-warn-bg);
+  border-color: var(--hrms-warn-border);
+}
+
+.info {
+  color: var(--hrms-info);
+  background: var(--hrms-info-bg);
+  border-color: var(--hrms-info-border);
+}

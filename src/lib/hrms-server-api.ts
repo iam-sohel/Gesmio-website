@@ -10,6 +10,7 @@
  * cannot reliably self-fetch relative Next.js API routes in `next dev`.
  */
 
+import { cache } from "react";
 import { cookies } from "next/headers";
 import "server-only";
 
@@ -24,11 +25,13 @@ export interface HrmsServerApiError extends Error {
 /**
  * Fetch the authenticated user's profile directly from the HRMS backend,
  * forwarding the session token as a Bearer Authorization header.
+ * Wrapped in React `cache()` to deduplicate calls within a single render pass.
  */
-export async function getProfileServer(): Promise<
-  | { data: HrmsProfile; status: number }
-  | { error: HrmsServerApiError }
-> {
+export const getProfileServer = cache(
+  async (): Promise<
+    | { data: HrmsProfile; status: number }
+    | { error: HrmsServerApiError }
+  > => {
   const token = (await cookies()).get(COOKIE)?.value ?? null;
   if (!token) {
     return {
@@ -74,4 +77,4 @@ export async function getProfileServer(): Promise<
 
   const data = (await response.json()) as HrmsProfile;
   return { data, status: response.status };
-}
+});

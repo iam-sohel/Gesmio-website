@@ -8,7 +8,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const origin = request.headers.get("origin");
-  if (origin !== request.nextUrl.origin) {
+  if (origin && origin !== request.nextUrl.origin) {
     return NextResponse.json({ message: "Invalid request origin." }, { status: 403 });
   }
 

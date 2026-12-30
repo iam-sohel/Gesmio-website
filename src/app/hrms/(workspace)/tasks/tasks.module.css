@@ -1,0 +1,227 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.summaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.summaryChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-xs);
+  background: var(--hrms-surface);
+  font-size: var(--hrms-font-xs);
+  color: var(--hrms-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryChip strong {
+  color: var(--hrms-text);
+  font-weight: 650;
+}
+
+.taskTitleButton {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.taskTitleText {
+  color: var(--hrms-text);
+  font-weight: 550;
+  font-size: var(--hrms-font-sm);
+}
+
+.taskTitleButton:hover .taskTitleText {
+  color: var(--hrms-accent);
+  text-decoration: underline;
+}
+
+.taskExcerpt {
+  color: var(--hrms-text-subtle);
+  font-size: var(--hrms-font-xs);
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectPrimary {
+  color: var(--hrms-text-soft);
+  font-size: var(--hrms-font-sm);
+}
+
+.projectCode {
+  display: block;
+  font-size: var(--hrms-font-2xs);
+  color: var(--hrms-text-subtle);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dueCell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  white-space: nowrap;
+}
+
+.dueOverdue {
+  color: var(--hrms-danger);
+  font-weight: 600;
+}
+
+.overdueLabel {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--hrms-danger);
+}
+
+.statusSelect {
+  display: inline-flex;
+  align-items: center;
+  height: var(--hrms-control-h-sm);
+  padding: 0 24px 0 8px;
+  border: 1px solid var(--hrms-border-strong);
+  border-radius: var(--hrms-radius-xs);
+  background-color: var(--hrms-input-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='%2398a1b2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  color: var(--hrms-text-soft);
+  font-size: var(--hrms-font-xs);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.statusSelect::picker-icon {
+  display: none;
+}
+
+.statusSelect:focus {
+  border-color: var(--hrms-accent);
+  outline: none;
+}
+
+.statusSelect:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+/* Task detail drawer */
+.drawerBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  padding: 14px;
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--hrms-surface-subtle);
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--hrms-font-xs);
+  min-width: 0;
+}
+
+.detailItem dt {
+  color: var(--hrms-text-subtle);
+}
+
+.detailItem dd {
+  margin: 0;
+  color: var(--hrms-text-soft);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.detailSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detailSectionTitle {
+  margin: 0;
+  font-size: var(--hrms-font-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hrms-text-subtle);
+}
+
+.descriptionBox {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--hrms-surface-subtle);
+  color: var(--hrms-text-soft);
+  font-size: var(--hrms-font-sm);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.drawerStatusRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.projectLink {
+  font-size: var(--hrms-font-xs);
+  font-weight: 600;
+  color: var(--hrms-accent);
+}
+
+.projectLink:hover {
+  text-decoration: underline;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--hrms-font-xs);
+  color: var(--hrms-text-subtle);
+  line-height: 1.45;
+}
+
+@media (max-width: 560px) {
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+}

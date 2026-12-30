@@ -28,10 +28,21 @@ async function handleResponse<T>(response: Response): Promise<T> {
   // 403 means authenticated but not authorized — the session is still valid.
   // Do not redirect or destroy the session; surface the error to the UI.
   if (!response.ok) {
-    throw new HrmsClientError(
-      `Request failed with status ${response.status}`,
-      response.status,
-    );
+    let message = `Request failed with status ${response.status}`;
+    try {
+      const payload = (await response.json()) as {
+        message?: unknown;
+        detail?: unknown;
+      };
+      if (typeof payload.message === "string" && payload.message.trim()) {
+        message = payload.message.trim();
+      } else if (typeof payload.detail === "string" && payload.detail.trim()) {
+        message = payload.detail.trim();
+      }
+    } catch {
+      // Keep fallback status message when error body is empty or non-JSON.
+    }
+    throw new HrmsClientError(message, response.status);
   }
   return (await response.json()) as T;
 }

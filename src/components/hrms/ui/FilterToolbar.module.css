@@ -1,0 +1,109 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-md);
+  background: var(--hrms-surface);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--hrms-font-xs);
+  color: var(--hrms-text-subtle);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 200px;
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--hrms-text-subtle);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: var(--hrms-control-h);
+  padding: 0 10px 0 30px;
+  border: 1px solid var(--hrms-border-strong);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--hrms-input-bg);
+  color: var(--hrms-text);
+  font-size: var(--hrms-font-sm);
+}
+
+.searchInput::placeholder {
+  color: var(--hrms-text-subtle);
+}
+
+.searchInput:focus {
+  border-color: var(--hrms-accent);
+  outline: none;
+}
+
+.select {
+  display: inline-flex;
+  align-items: center;
+  height: var(--hrms-control-h);
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--hrms-border-strong);
+  border-radius: var(--hrms-radius-sm);
+  background-color: var(--hrms-input-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='%2398a1b2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  color: var(--hrms-text-soft);
+  font-size: var(--hrms-font-sm);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.select::picker-icon {
+  display: none;
+}
+
+.select:focus {
+  border-color: var(--hrms-accent);
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .searchWrap {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

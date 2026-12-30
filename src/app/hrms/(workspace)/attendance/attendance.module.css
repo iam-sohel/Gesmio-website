@@ -1,0 +1,199 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-md);
+  background: var(--hrms-surface);
+}
+
+.statusInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.statusTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.statusHeading {
+  font-size: var(--hrms-font-2xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hrms-text-subtle);
+}
+
+.statusMetrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metricLabel {
+  font-size: var(--hrms-font-2xs);
+  color: var(--hrms-text-subtle);
+}
+
+.metricVal {
+  font-size: var(--hrms-font-sm);
+  font-weight: 600;
+  color: var(--hrms-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.statusActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: var(--hrms-font-md);
+  font-weight: 600;
+  color: var(--hrms-text);
+}
+
+.refreshingLabel {
+  font-size: var(--hrms-font-xs);
+  color: var(--hrms-accent);
+  font-weight: 500;
+}
+
+.dateFilterGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dateInputWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--hrms-font-xs);
+  color: var(--hrms-text-subtle);
+}
+
+.dateInput {
+  height: var(--hrms-control-h);
+  padding: 0 9px;
+  border: 1px solid var(--hrms-border-strong);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--hrms-input-bg);
+  color: var(--hrms-text);
+  font-size: var(--hrms-font-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.dateInput:focus {
+  border-color: var(--hrms-accent);
+  outline: none;
+}
+
+.cellPrimary {
+  color: var(--hrms-text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cellMuted {
+  color: var(--hrms-text-muted);
+}
+
+/* Adjustment drawer content */
+.recordSummary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--hrms-surface-subtle);
+}
+
+.summaryPair {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--hrms-font-xs);
+}
+
+.summaryPair dt {
+  color: var(--hrms-text-subtle);
+}
+
+.summaryPair dd {
+  margin: 0;
+  color: var(--hrms-text-soft);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.drawerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawerNote {
+  margin: 0;
+  font-size: var(--hrms-font-xs);
+  color: var(--hrms-text-subtle);
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .statusBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .statusActions {
+    width: 100%;
+  }
+
+  .statusActions > button {
+    flex: 1 1 auto;
+  }
+
+  .recordSummary {
+    grid-template-columns: 1fr;
+  }
+}

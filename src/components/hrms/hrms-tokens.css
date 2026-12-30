@@ -1,0 +1,143 @@
+/* =========================================================
+   GESMIO HRMS — ENTERPRISE DESIGN TOKENS
+   Scoped strictly to .hrms-root so the public marketing site
+   is completely unaffected. Retains Gesmio's dark palette
+   with restrained enterprise geometry, density, and contrast.
+   ========================================================= */
+
+.hrms-root {
+  position: relative;
+  z-index: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: -0.006em;
+
+  /* Crisp corporate geometry (replaces marketing 20–30px / pill radii) */
+  --hrms-radius-xs: 4px;
+  --hrms-radius-sm: 6px;
+  --hrms-radius-md: 8px;
+  --hrms-radius-lg: 10px;
+
+  /* Control & layout dimensions */
+  --hrms-sidebar-w: 248px;
+  --hrms-topbar-h: 56px;
+  --hrms-control-h-sm: 30px;
+  --hrms-control-h: 36px;
+  --hrms-control-h-lg: 40px;
+  --hrms-content-max: 1360px;
+
+  /* Surfaces (solid, flat — no radial glows) */
+  --hrms-canvas: #06070a;
+  --hrms-surface: #0f1218;
+  --hrms-surface-subtle: #131720;
+  --hrms-surface-hover: #181d28;
+  --hrms-surface-active: #1d2330;
+  --hrms-input-bg: #0a0c11;
+
+  /* Borders */
+  --hrms-border: rgba(255, 255, 255, 0.085);
+  --hrms-border-subtle: rgba(255, 255, 255, 0.055);
+  --hrms-border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Text (ensures legible contrast on dark surfaces) */
+  --hrms-text: #f3f5f9;
+  --hrms-text-soft: #d5dae4;
+  --hrms-text-muted: #98a1b2;
+  --hrms-text-subtle: #7c8596;
+
+  /* Semantic accents */
+  --hrms-accent: #27d8c1;
+  --hrms-accent-bg: rgba(39, 216, 193, 0.1);
+  --hrms-accent-border: rgba(39, 216, 193, 0.28);
+
+  --hrms-info: #9a86ff;
+  --hrms-info-bg: rgba(128, 101, 255, 0.11);
+  --hrms-info-border: rgba(128, 101, 255, 0.3);
+
+  --hrms-warn: #e5c056;
+  --hrms-warn-bg: rgba(229, 192, 86, 0.1);
+  --hrms-warn-border: rgba(229, 192, 86, 0.28);
+
+  --hrms-danger: #f08585;
+  --hrms-danger-bg: rgba(240, 133, 133, 0.1);
+  --hrms-danger-border: rgba(240, 133, 133, 0.3);
+
+  --hrms-neutral: #aeb6c4;
+  --hrms-neutral-bg: rgba(174, 182, 196, 0.08);
+  --hrms-neutral-border: rgba(174, 182, 196, 0.22);
+
+  /* Elevation (used only for overlays, drawers, popovers) */
+  --hrms-shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.52);
+
+  /* Focus ring */
+  --hrms-focus-ring: 2px solid var(--mint);
+  --hrms-focus-offset: 2px;
+
+  /* Typography scale */
+  --hrms-font-2xs: 0.6875rem;
+  --hrms-font-xs: 0.75rem;
+  --hrms-font-sm: 0.8125rem;
+  --hrms-font-base: 0.875rem;
+  --hrms-font-md: 0.9375rem;
+  --hrms-font-lg: 1.0625rem;
+  --hrms-font-xl: 1.375rem;
+  --hrms-font-2xl: 1.5rem;
+}
+
+/* Override marketing heading tracking inside HRMS for crisp corporate readability */
+.hrms-root h1 {
+  font-size: var(--hrms-font-2xl);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--hrms-text);
+  text-wrap: auto;
+}
+
+.hrms-root h2 {
+  font-size: var(--hrms-font-lg);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--hrms-text);
+  text-wrap: auto;
+}
+
+.hrms-root h3,
+.hrms-root h4 {
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--hrms-text);
+  text-wrap: auto;
+}
+
+.hrms-root p {
+  color: var(--hrms-text-muted);
+  line-height: 1.5;
+}
+
+.hrms-root :focus-visible {
+  outline: var(--hrms-focus-ring);
+  outline-offset: var(--hrms-focus-offset);
+}
+
+.hrms-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.hrms-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

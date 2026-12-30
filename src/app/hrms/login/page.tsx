@@ -7,5 +7,9 @@ export const metadata: Metadata = {
 };
 
 export default function HrmsLoginPage() {
-  return <main id="main-content" className="hrms-auth-page"><LoginForm /></main>;
+  return (
+    <main id="main-content">
+      <LoginForm />
+    </main>
+  );
 }
